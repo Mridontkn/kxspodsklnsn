@@ -415,6 +415,30 @@ html[data-theme="dark"] .pomo-fab{ background: var(--accent); color: var(--accen
   .chapter-head{ flex-wrap:wrap; }
 }
 
+@media (max-width: 480px){
+  /* tighter layout for small phones */
+  .dash{ grid-template-columns: 1fr; gap:10px; }
+  .dash-tile{ padding: 12px; }
+  .wrap{ padding: 0 12px; }
+  .hero{ padding: 24px 0 18px; }
+  .hero-sub, .chapter-blurb{ font-size: 0.98rem; }
+  .toolbar-row{ gap:8px; }
+  .search-input{ font-size:14px; padding: 8px 12px 8px 36px; }
+  .icon-btn{ width:34px; height:34px; }
+  .chapter-num{ width:46px; height:46px; font-size:13px; }
+  .chapter-head{ gap:12px; }
+  .terms-grid{ grid-template-columns: 1fr; }
+  .flash-card{ height:220px; }
+  .flash-face .fc-term{ font-size:1.4rem; }
+  .pomo{ right:12px; bottom:12px; }
+  .pomo-panel{ width:200px; }
+  .rail-mobile{ padding:8px 10px; }
+  .rail-node{ width:32px; height:32px; }
+  .diagram-block svg{ max-height: 300px; }
+  .q-opts button{ font-size:13px; padding:8px 10px; }
+  body{ font-size:15px; }
+}
+
 /* print */
 @media print{
   .rail, .rail-mobile, .toolbar, .pomo, .flash-section, .reviewed-toggle, .search-results{ display:none !important; }
