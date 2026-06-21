@@ -1,0 +1,2492 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSYC 1001 — The Study Atlas</title>
+<meta name="description" content="A complete, exam-ready study guide for PSYC 1001: Chapters 1–9, with diagrams, glossaries, flashcards, and quizzes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   PSYC 1001 STUDY ATLAS — design tokens
+   Signature: the "Synapse Trail" — a connected chain of 9 nodes,
+   one per chapter, swept across a deliberate hue arc (indigo to
+   amber) that mirrors the course's own chapter sequence. Color
+   becomes a wayfinding system, not decoration.
+   ============================================================ */
+:root{
+  --paper: #ffffff;
+  --paper-dim: #f3f4f8;
+  --paper-dim-2: #eceef4;
+  --ink: #18172a;
+  --ink-soft: #56546e;
+  --ink-faint: #8987a1;
+  --line: #e3e3ec;
+  --line-strong: #cfcfe0;
+  --accent: #4b3fb0;
+  --accent-ink: #ffffff;
+  --good: #1c8a5a;
+  --good-bg: #e7f6ee;
+  --bad: #c43d3d;
+  --bad-bg: #fbeaea;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 1px 2px rgba(24,23,42,0.06), 0 1px 1px rgba(24,23,42,0.04);
+  --shadow-md: 0 8px 24px rgba(24,23,42,0.10), 0 2px 6px rgba(24,23,42,0.06);
+  --shadow-lg: 0 20px 50px rgba(24,23,42,0.16), 0 4px 14px rgba(24,23,42,0.08);
+  --rail-w: 84px;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+html[data-theme="dark"]{
+  --paper: #15131f;
+  --paper-dim: #1c1a2b;
+  --paper-dim-2: #221f35;
+  --ink: #f1f0f8;
+  --ink-soft: #c0bdd6;
+  --ink-faint: #84819f;
+  --line: #2e2b45;
+  --line-strong: #3c3958;
+  --accent: #9b8cff;
+  --accent-ink: #15131f;
+  --good: #4fd193;
+  --good-bg: #16302a;
+  --bad: #ff8585;
+  --bad-bg: #371d22;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 20px 50px rgba(0,0,0,0.55);
+}
+
+/* chapter hue arc: 1=indigo ... 9=amber */
+.ch1{ --hue: 252; } .ch2{ --hue: 224; } .ch3{ --hue: 199; }
+.ch4{ --hue: 174; } .ch5{ --hue: 152; } .ch6{ --hue: 122; }
+.ch7{ --hue: 84;  } .ch8{ --hue: 50;  } .ch9{ --hue: 30;  }
+
+*,*::before,*::after{ box-sizing: border-box; }
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+html{ scroll-behavior: smooth; }
+body{
+  margin:0;
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+}
+h1,h2,h3,h4{ font-family: var(--font-display); font-weight: 600; margin: 0 0 0.4em; color: var(--ink); letter-spacing: -0.01em; }
+p{ margin: 0 0 1em; color: var(--ink-soft); }
+a{ color: hsl(var(--hue, 252) 55% 46%); }
+html[data-theme="dark"] a{ color: hsl(var(--hue,252) 70% 75%); }
+ul,ol{ color: var(--ink-soft); padding-left: 1.3em; }
+li{ margin-bottom: 0.45em; }
+strong{ color: var(--ink); font-weight: 650; }
+.visually-hidden{ position:absolute; width:1px;height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+:focus-visible{ outline: 2.5px solid hsl(var(--hue, 252) 60% 50%); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------- layout shell ---------- */
+#app{ display:flex; min-height:100vh; }
+
+/* ---------- synapse trail (rail nav) ---------- */
+.rail{
+  width: var(--rail-w);
+  flex: 0 0 auto;
+  position: sticky; top:0; height:100vh;
+  display:flex; flex-direction:column; align-items:center;
+  padding: 18px 0 14px;
+  background: var(--paper-dim);
+  border-right: 1px solid var(--line);
+  z-index: 40;
+}
+.rail-logo{
+  width:38px; height:38px; border-radius:50%;
+  background: conic-gradient(from 200deg, hsl(252 60% 58%), hsl(199 60% 55%), hsl(152 55% 50%), hsl(84 55% 50%), hsl(30 70% 55%), hsl(252 60% 58%));
+  margin-bottom: 14px; flex: 0 0 auto;
+  box-shadow: var(--shadow-sm);
+}
+.rail-trail{
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+  position: relative; padding: 6px 0;
+}
+.rail-trail::before{
+  content:""; position:absolute; left:50%; top:8px; bottom:8px; width:2px;
+  background: var(--line-strong); transform: translateX(-50%); z-index:0;
+}
+.rail-node{
+  position:relative; z-index:1;
+  width:34px; height:34px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  background: var(--paper); border: 2.5px solid hsl(var(--hue) 50% 55%);
+  color: hsl(var(--hue) 55% 40%);
+  font-family: var(--font-mono); font-size: 12px; font-weight:600;
+  cursor:pointer; text-decoration:none;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+html[data-theme="dark"] .rail-node{ color: hsl(var(--hue) 70% 78%); }
+.rail-node:hover{ transform: scale(1.12); box-shadow: var(--shadow-sm); }
+.rail-node.is-active{ background: hsl(var(--hue) 55% 50%); color:#fff; box-shadow: 0 0 0 4px hsl(var(--hue) 60% 50% / 0.18); }
+.rail-node.is-done{ background: hsl(var(--hue) 55% 50%); color:#fff; }
+.rail-node.is-done::after{
+  content:"✓"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size:14px;
+}
+.rail-node .rail-tip{
+  position:absolute; left:46px; top:50%; transform: translateY(-50%);
+  background: var(--ink); color: var(--paper); font-family: var(--font-body); font-size:12.5px; font-weight:600;
+  padding: 6px 10px; border-radius: 8px; white-space:nowrap; opacity:0; pointer-events:none;
+  transition: opacity .12s ease; box-shadow: var(--shadow-md);
+}
+.rail-node:hover .rail-tip, .rail-node:focus-visible .rail-tip{ opacity:1; }
+.rail-extra{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+.rail-extra .rail-node{ border-style: dashed; }
+
+/* mobile rail */
+.rail-mobile{ display:none; }
+
+/* ---------- main column ---------- */
+main{ flex:1; min-width:0; }
+.wrap{ max-width: 880px; margin: 0 auto; padding: 0 28px; }
+
+/* ---------- hero / dashboard ---------- */
+.hero{
+  padding: 64px 0 36px;
+  background:
+    radial-gradient(620px 300px at 12% -10%, hsl(252 70% 60% / 0.16), transparent 60%),
+    radial-gradient(620px 300px at 95% 0%, hsl(30 80% 60% / 0.14), transparent 60%);
+  border-bottom: 1px solid var(--line);
+}
+.hero-eyebrow{
+  font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink-faint); margin-bottom: 14px; display:flex; align-items:center; gap:10px;
+}
+.hero-eyebrow .dot{ width:7px; height:7px; border-radius:50%; background: var(--accent); }
+.hero h1{ font-size: clamp(2.1rem, 5vw, 3.05rem); line-height:1.04; max-width: 13ch; }
+.hero h1 em{ font-style: italic; color: hsl(252 60% 52%); }
+html[data-theme="dark"] .hero h1 em{ color: hsl(252 75% 78%); }
+.hero-sub{ font-size: 1.07rem; max-width: 56ch; margin-bottom: 28px; }
+
+.dash{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 8px; }
+.dash-tile{
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-md);
+  padding: 16px 16px 14px; box-shadow: var(--shadow-sm);
+}
+.dash-num{ font-family: var(--font-display); font-size: 1.9rem; font-weight:600; line-height:1; color: var(--ink); }
+.dash-label{ font-size: 12.5px; color: var(--ink-faint); margin-top: 6px; font-family: var(--font-mono); letter-spacing:0.02em; }
+.dash-bar{ height:5px; border-radius:3px; background: var(--paper-dim-2); margin-top:10px; overflow:hidden; }
+.dash-bar > span{ display:block; height:100%; background: linear-gradient(90deg, hsl(252 60% 58%), hsl(30 70% 56%)); border-radius:3px; transition: width .4s ease; }
+
+/* ---------- toolbar ---------- */
+.toolbar{
+  position: sticky; top:0; z-index: 30;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+.toolbar-row{ display:flex; align-items:center; gap:10px; }
+.search-wrap{ position:relative; flex:1; }
+.search-input{
+  width:100%; padding: 10px 14px 10px 38px; border-radius: 999px; border: 1.5px solid var(--line-strong);
+  background: var(--paper-dim); color: var(--ink); font-family: var(--font-body); font-size: 14.5px;
+}
+.search-input:focus{ outline:none; border-color: var(--accent); background: var(--paper); }
+.search-icon{ position:absolute; left:13px; top:50%; transform:translateY(-50%); width:16px; height:16px; color: var(--ink-faint); pointer-events:none; }
+.search-results{
+  position:absolute; top: calc(100% + 8px); left:0; right:0; background: var(--paper);
+  border:1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
+  max-height: 360px; overflow-y:auto; display:none; z-index: 50;
+}
+.search-results.is-open{ display:block; }
+.search-result{ display:flex; gap:10px; align-items:flex-start; padding:10px 14px; cursor:pointer; border-bottom:1px solid var(--line); }
+.search-result:last-child{ border-bottom:none; }
+.search-result:hover, .search-result.is-active{ background: var(--paper-dim); }
+.search-result .srm{ width:8px; height:8px; border-radius:50%; margin-top:6px; flex:0 0 auto; }
+.search-result strong{ display:block; font-size:14px; }
+.search-result span{ font-size:12.5px; color: var(--ink-faint); }
+.search-empty{ padding: 14px; font-size: 13.5px; color: var(--ink-faint); }
+
+.icon-btn{
+  width:38px; height:38px; flex: 0 0 auto; border-radius:999px; border:1.5px solid var(--line-strong);
+  background: var(--paper-dim); color: var(--ink-soft); display:flex; align-items:center; justify-content:center;
+  cursor:pointer; transition: background .12s ease, transform .12s ease;
+}
+.icon-btn:hover{ background: var(--paper-dim-2); transform: translateY(-1px); }
+.icon-btn svg{ width:18px; height:18px; }
+.icon-btn.is-on{ background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* ---------- chapter blocks ---------- */
+.chapter{ padding: 56px 0 18px; border-bottom: 1px solid var(--line); scroll-margin-top: 90px; }
+.chapter-head{ display:flex; gap:18px; align-items:flex-start; margin-bottom: 22px; }
+.chapter-num{
+  font-family: var(--font-mono); font-weight:600; font-size: 14px;
+  width:54px; height:54px; border-radius:50%; flex:0 0 auto;
+  display:flex; align-items:center; justify-content:center;
+  background: hsl(var(--hue) 80% 95%); color: hsl(var(--hue) 60% 38%);
+  border: 1.5px solid hsl(var(--hue) 60% 80%);
+}
+html[data-theme="dark"] .chapter-num{ background: hsl(var(--hue) 40% 18%); color: hsl(var(--hue) 70% 78%); border-color: hsl(var(--hue) 40% 30%); }
+.chapter-eyebrow{ font-family: var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color: hsl(var(--hue) 55% 42%); margin-bottom:6px; font-weight:600;}
+html[data-theme="dark"] .chapter-eyebrow{ color: hsl(var(--hue) 70% 75%); }
+.chapter-head h2{ font-size: clamp(1.5rem, 3.4vw, 2.05rem); margin-bottom: 6px; }
+.chapter-blurb{ font-size: 15px; margin-bottom: 0; max-width: 62ch; }
+.chapter-meta-row{ display:flex; align-items:center; gap:14px; margin-top: 28px; flex-wrap:wrap; }
+.reviewed-toggle{ display:flex; align-items:center; gap:8px; font-size: 13.5px; color: var(--ink-soft); cursor:pointer; user-select:none; margin-left:auto; }
+.reviewed-toggle input{ width:17px; height:17px; accent-color: hsl(var(--hue) 55% 48%); cursor:pointer; }
+
+/* accordion */
+.accordion{ display:flex; flex-direction:column; gap:8px; margin: 18px 0 26px; }
+details.acc{
+  background: var(--paper-dim); border: 1px solid var(--line); border-radius: var(--radius-md);
+  overflow:hidden;
+}
+details.acc[open]{ background: var(--paper); border-color: var(--line-strong); }
+details.acc > summary{
+  list-style:none; cursor:pointer; padding: 14px 18px; display:flex; align-items:center; gap:12px;
+  font-family: var(--font-display); font-weight: 600; font-size: 16.5px; color: var(--ink);
+}
+details.acc > summary::-webkit-details-marker{ display:none; }
+details.acc > summary::before{
+  content:""; flex:0 0 auto; width:9px; height:9px; border-right:2px solid hsl(var(--hue) 55% 48%); border-bottom:2px solid hsl(var(--hue) 55% 48%);
+  transform: rotate(-45deg); transition: transform .18s ease; margin-right:2px;
+}
+details.acc[open] > summary::before{ transform: rotate(45deg); }
+.acc-body{ padding: 4px 20px 20px 39px; }
+.acc-body p:last-child{ margin-bottom:0; }
+.acc-body h5{ font-family: var(--font-body); font-size: 13px; text-transform:uppercase; letter-spacing:0.06em; color: var(--ink-faint); margin: 16px 0 8px; font-weight:700; }
+.acc-body h5:first-child{ margin-top:0; }
+
+.callout{
+  border-radius: var(--radius-md); padding: 14px 16px; margin: 14px 0; font-size: 14.5px;
+  background: hsl(var(--hue) 70% 96%); border: 1px solid hsl(var(--hue) 55% 85%); color: var(--ink-soft);
+}
+html[data-theme="dark"] .callout{ background: hsl(var(--hue) 35% 16%); border-color: hsl(var(--hue) 35% 26%); }
+.callout strong{ color: hsl(var(--hue) 60% 32%); }
+html[data-theme="dark"] .callout strong{ color: hsl(var(--hue) 70% 78%); }
+.callout.exam::before{ content:"On the exam — "; font-weight:700; color: hsl(var(--hue) 60% 36%); }
+html[data-theme="dark"] .callout.exam::before{ color: hsl(var(--hue) 70% 78%); }
+.callout.mix::before{ content:"Don't mix these up — "; font-weight:700; color: hsl(var(--hue) 60% 36%); }
+html[data-theme="dark"] .callout.mix::before{ color: hsl(var(--hue) 70% 78%); }
+.callout.hook::before{ content:"Memory hook — "; font-weight:700; color: hsl(var(--hue) 60% 36%); }
+html[data-theme="dark"] .callout.hook::before{ color: hsl(var(--hue) 70% 78%); }
+
+table.dtable{ width:100%; border-collapse:collapse; margin: 14px 0; font-size:14px; }
+table.dtable th, table.dtable td{ text-align:left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align:top; }
+table.dtable th{ font-family: var(--font-mono); font-size:11.5px; text-transform:uppercase; letter-spacing:0.05em; color: var(--ink-faint); font-weight:600; }
+table.dtable tr:last-child td{ border-bottom:none; }
+
+/* diagrams */
+.diagram-block{ background: var(--paper-dim); border:1px solid var(--line); border-radius: var(--radius-lg); padding: 22px 22px 18px; margin: 22px 0; }
+.diagram-block h4{ font-size:14px; font-family: var(--font-mono); text-transform:uppercase; letter-spacing:0.05em; color: var(--ink-faint); font-weight:600; margin-bottom:14px; }
+.diagram-block svg{ width:100%; height:auto; display:block; }
+.diagram-cap{ font-size: 13px; color: var(--ink-faint); margin-top: 10px; margin-bottom:0; }
+
+/* key terms */
+.section-label{ font-family: var(--font-mono); font-size:12.5px; text-transform:uppercase; letter-spacing:0.08em; color: var(--ink-faint); font-weight:700; margin: 30px 0 12px; display:flex; align-items:center; gap:10px;}
+.section-label::after{ content:""; flex:1; height:1px; background: var(--line); }
+.terms-grid{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 8px; }
+.term-card{
+  background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px;
+}
+.term-card strong{ display:block; font-size: 14.5px; margin-bottom: 3px; color: hsl(var(--hue) 55% 38%); }
+html[data-theme="dark"] .term-card strong{ color: hsl(var(--hue) 70% 78%); }
+.term-card span{ font-size: 13.5px; color: var(--ink-soft); }
+
+/* quiz */
+.quiz-block{ background: var(--paper-dim); border:1px solid var(--line); border-radius: var(--radius-lg); padding: 22px; margin: 26px 0 10px; }
+.quiz-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+.quiz-head h4{ font-size: 16px; margin:0; }
+.quiz-score{ font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-faint); }
+.quiz-q{ padding: 16px 0; border-top: 1px solid var(--line); }
+.quiz-q:first-of-type{ border-top:none; }
+.q-text{ font-size: 14.5px; font-weight:600; color: var(--ink); margin-bottom: 10px; }
+.q-opts{ display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
+.q-opts button{
+  text-align:left; font-family:var(--font-body); font-size:13.5px; padding: 9px 12px; border-radius:9px;
+  border: 1.5px solid var(--line-strong); background: var(--paper); color: var(--ink-soft); cursor:pointer;
+}
+.q-opts button:hover:not(:disabled){ border-color: hsl(var(--hue) 55% 55%); }
+.q-opts button.correct{ background: var(--good-bg); border-color: var(--good); color: var(--good); font-weight:600; }
+.q-opts button.incorrect{ background: var(--bad-bg); border-color: var(--bad); color: var(--bad); font-weight:600; }
+.q-opts button:disabled{ cursor:default; opacity:0.92; }
+.q-explain{ font-size:13.5px; margin: 10px 0 0; padding: 10px 12px; border-radius:8px; background: var(--paper); display:none; border:1px solid var(--line); }
+.q-explain.is-shown{ display:block; }
+
+/* flashcards */
+.flash-section{ padding: 60px 0 70px; }
+.flash-controls{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom: 22px; }
+.chip{
+  font-family: var(--font-mono); font-size:12.5px; padding: 7px 13px; border-radius:999px; border:1.5px solid var(--line-strong);
+  background: var(--paper); color: var(--ink-soft); cursor:pointer;
+}
+.chip.is-active{ background: var(--ink); color: var(--paper); border-color: var(--ink); }
+html[data-theme="dark"] .chip.is-active{ background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.flash-stage{ display:flex; flex-direction:column; align-items:center; gap:18px; }
+.flash-card{
+  width:100%; max-width: 560px; height: 260px; perspective: 1400px; cursor:pointer;
+}
+.flash-inner{ position:relative; width:100%; height:100%; transition: transform .45s cubic-bezier(.4,.2,.2,1); transform-style: preserve-3d; }
+.flash-card.is-flipped .flash-inner{ transform: rotateY(180deg); }
+.flash-face{
+  position:absolute; inset:0; backface-visibility:hidden; border-radius: var(--radius-lg);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding: 30px;
+  border: 1.5px solid var(--line-strong); box-shadow: var(--shadow-md);
+}
+.flash-face.front{ background: var(--paper); }
+.flash-face.back{ background: hsl(var(--hue,252) 55% 96%); transform: rotateY(180deg); }
+html[data-theme="dark"] .flash-face.back{ background: hsl(var(--hue,252) 35% 16%); }
+.flash-face .fc-tag{ font-family: var(--font-mono); font-size:11.5px; text-transform:uppercase; letter-spacing:0.08em; color: hsl(var(--hue,252) 55% 45%); margin-bottom:14px; }
+html[data-theme="dark"] .flash-face .fc-tag{ color: hsl(var(--hue,252) 70% 78%); }
+.flash-face .fc-term{ font-family: var(--font-display); font-size: 1.7rem; font-weight:600; color: var(--ink); }
+.flash-face .fc-def{ font-size: 15.5px; color: var(--ink-soft); max-width: 44ch; }
+.flash-face .fc-hint{ position:absolute; bottom:16px; font-size:11.5px; color: var(--ink-faint); font-family: var(--font-mono); }
+.flash-nav{ display:flex; align-items:center; gap:14px; }
+.flash-nav button{
+  font-family: var(--font-body); font-weight:600; font-size: 13.5px; padding: 10px 16px; border-radius: 999px;
+  border: 1.5px solid var(--line-strong); background: var(--paper); color: var(--ink); cursor:pointer; display:flex; align-items:center; gap:6px;
+}
+.flash-nav button:hover{ background: var(--paper-dim); }
+.flash-nav button.primary{ background: var(--ink); color: var(--paper); border-color: var(--ink); }
+html[data-theme="dark"] .flash-nav button.primary{ background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.flash-nav button.know{ border-color: var(--good); color: var(--good); }
+.flash-nav button.review{ border-color: var(--bad); color: var(--bad); }
+.flash-progress{ font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-faint); }
+.flash-empty{ text-align:center; padding: 40px 20px; color: var(--ink-faint); font-size:14.5px; }
+
+/* exam day section */
+.examday{ background: var(--paper-dim); padding: 60px 0 70px; border-top: 1px solid var(--line); }
+.strategy-grid{ display:grid; grid-template-columns: repeat(2,1fr); gap:14px; margin-top:22px; }
+.strategy-card{ background: var(--paper); border:1px solid var(--line); border-radius: var(--radius-md); padding:18px 18px; }
+.strategy-card h4{ font-size:15.5px; margin-bottom:6px; }
+.strategy-card p{ font-size:13.8px; margin-bottom:0; }
+.confuse-table th, .confuse-table td{ font-size: 13.6px; }
+
+footer{ padding: 36px 0 70px; text-align:center; color: var(--ink-faint); font-size: 13px; }
+
+/* pomodoro */
+.pomo{
+  position: fixed; right: 22px; bottom: 22px; z-index: 60;
+  font-family: var(--font-body);
+}
+.pomo-fab{
+  width:56px; height:56px; border-radius:50%; background: var(--ink); color: var(--paper); border:none; cursor:pointer;
+  box-shadow: var(--shadow-lg); display:flex; align-items:center; justify-content:center; font-family: var(--font-mono); font-weight:600; font-size:13px;
+}
+html[data-theme="dark"] .pomo-fab{ background: var(--accent); color: var(--accent-ink); }
+.pomo-panel{
+  position:absolute; bottom: 68px; right:0; width: 230px; background: var(--paper); border:1px solid var(--line);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 18px; display:none;
+}
+.pomo-panel.is-open{ display:block; }
+.pomo-time{ font-family: var(--font-display); font-size: 2.6rem; text-align:center; margin-bottom: 4px; font-weight:600; }
+.pomo-mode{ text-align:center; font-family: var(--font-mono); font-size:11.5px; color: var(--ink-faint); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:14px; }
+.pomo-btns{ display:flex; gap:8px; }
+.pomo-btns button{
+  flex:1; padding:9px; border-radius:9px; border:1.5px solid var(--line-strong); background: var(--paper-dim); color: var(--ink); cursor:pointer; font-size:13px; font-weight:600;
+}
+.pomo-btns button.primary{ background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.pomo-switch{ display:flex; gap:6px; margin-top:10px; }
+.pomo-switch button{ flex:1; font-size:11.5px; padding:6px; border-radius:7px; border:1px solid var(--line-strong); background:none; color: var(--ink-faint); cursor:pointer; }
+.pomo-switch button.is-active{ background: var(--paper-dim-2); color: var(--ink); font-weight:600; }
+
+/* responsive */
+@media (max-width: 880px){
+  .terms-grid{ grid-template-columns: 1fr; }
+  .q-opts{ grid-template-columns: 1fr; }
+  .strategy-grid{ grid-template-columns: 1fr; }
+  .dash{ grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 760px){
+  .rail{ display:none; }
+  .rail-mobile{
+    display:flex; position: sticky; top:0; z-index:45; background: var(--paper-dim); border-bottom:1px solid var(--line);
+    overflow-x:auto; gap:10px; padding: 10px 14px; align-items:center;
+  }
+  .rail-mobile .rail-node{ flex:0 0 auto; }
+  .rail-mobile::-webkit-scrollbar{ display:none; }
+  .wrap{ padding: 0 18px; }
+  .hero{ padding: 36px 0 26px; }
+  .chapter-head{ flex-wrap:wrap; }
+}
+
+/* print */
+@media print{
+  .rail, .rail-mobile, .toolbar, .pomo, .flash-section, .reviewed-toggle, .search-results{ display:none !important; }
+  body{ font-size: 11.5pt; }
+  .chapter{ break-inside: avoid-page; padding: 18px 0; }
+  details.acc{ break-inside: avoid-page; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ===================== SYNAPSE TRAIL (desktop rail) ===================== -->
+  <nav class="rail" aria-label="Chapter navigation">
+    <div class="rail-logo" aria-hidden="true"></div>
+    <div class="rail-trail">
+      <a href="#ch1" class="rail-node ch1" data-ch="1"><span>1</span><span class="rail-tip">Ch 1 · History</span></a>
+      <a href="#ch2" class="rail-node ch2" data-ch="2"><span>2</span><span class="rail-tip">Ch 2 · Research Methods</span></a>
+      <a href="#ch3" class="rail-node ch3" data-ch="3"><span>3</span><span class="rail-tip">Ch 3 · Biological Bases</span></a>
+      <a href="#ch4" class="rail-node ch4" data-ch="4"><span>4</span><span class="rail-tip">Ch 4 · Sensation &amp; Perception</span></a>
+      <a href="#ch5" class="rail-node ch5" data-ch="5"><span>5</span><span class="rail-tip">Ch 5 · Consciousness</span></a>
+      <a href="#ch6" class="rail-node ch6" data-ch="6"><span>6</span><span class="rail-tip">Ch 6 · Learning</span></a>
+      <a href="#ch7" class="rail-node ch7" data-ch="7"><span>7</span><span class="rail-tip">Ch 7 · Memory</span></a>
+      <a href="#ch8" class="rail-node ch8" data-ch="8"><span>8</span><span class="rail-tip">Ch 8 · Language &amp; Thought</span></a>
+      <a href="#ch9" class="rail-node ch9" data-ch="9"><span>9</span><span class="rail-tip">Ch 9 · Intelligence &amp; Testing</span></a>
+    </div>
+    <div class="rail-extra">
+      <a href="#flashcards" class="rail-node" style="--hue:252" data-ch="fc"><span style="font-size:14px">⚡</span><span class="rail-tip">Flashcard deck</span></a>
+      <a href="#examday" class="rail-node" style="--hue:30" data-ch="ed"><span style="font-size:13px">🎯</span><span class="rail-tip">Exam-day strategy</span></a>
+    </div>
+  </nav>
+
+  <!-- mobile horizontal rail -->
+  <nav class="rail-mobile" aria-label="Chapter navigation (mobile)">
+    <a href="#ch1" class="rail-node ch1" data-ch="1"><span>1</span></a>
+    <a href="#ch2" class="rail-node ch2" data-ch="2"><span>2</span></a>
+    <a href="#ch3" class="rail-node ch3" data-ch="3"><span>3</span></a>
+    <a href="#ch4" class="rail-node ch4" data-ch="4"><span>4</span></a>
+    <a href="#ch5" class="rail-node ch5" data-ch="5"><span>5</span></a>
+    <a href="#ch6" class="rail-node ch6" data-ch="6"><span>6</span></a>
+    <a href="#ch7" class="rail-node ch7" data-ch="7"><span>7</span></a>
+    <a href="#ch8" class="rail-node ch8" data-ch="8"><span>8</span></a>
+    <a href="#ch9" class="rail-node ch9" data-ch="9"><span>9</span></a>
+    <a href="#flashcards" class="rail-node" style="--hue:252"><span style="font-size:13px">⚡</span></a>
+    <a href="#examday" class="rail-node" style="--hue:30"><span style="font-size:12px">🎯</span></a>
+  </nav>
+
+  <main>
+    <!-- ===================== HERO / DASHBOARD ===================== -->
+    <header class="hero">
+      <div class="wrap">
+        <p class="hero-eyebrow"><span class="dot"></span>PSYC 1001 · Themes &amp; Variations · Chapters 1–9</p>
+        <h1>The Study <em>Atlas</em></h1>
+        <p class="hero-sub">Every lecture, rebuilt into one map: full explanations instead of bare bullet points, diagrams for the things that are hard to picture, a glossary you can quiz yourself on, and a quick-check at the end of every chapter. Built for brains that focus better in short, clearly-bordered chunks.</p>
+
+        <div class="dash">
+          <div class="dash-tile">
+            <div class="dash-num" id="dashChapters">0<span style="font-size:1.1rem;color:var(--ink-faint)">/9</span></div>
+            <div class="dash-label">CHAPTERS REVIEWED</div>
+            <div class="dash-bar"><span id="dashChaptersBar" style="width:0%"></span></div>
+          </div>
+          <div class="dash-tile">
+            <div class="dash-num" id="dashTerms">0<span style="font-size:1.1rem;color:var(--ink-faint)">/0</span></div>
+            <div class="dash-label">TERMS MASTERED</div>
+            <div class="dash-bar"><span id="dashTermsBar" style="width:0%"></span></div>
+          </div>
+          <div class="dash-tile">
+            <div class="dash-num" id="dashQuiz">0%</div>
+            <div class="dash-label">QUICK-CHECK ACCURACY</div>
+            <div class="dash-bar"><span id="dashQuizBar" style="width:0%"></span></div>
+          </div>
+          <div class="dash-tile">
+            <div class="dash-num">9</div>
+            <div class="dash-label">CHAPTERS · 8 DIAGRAMS</div>
+            <div class="dash-bar"><span style="width:100%"></span></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== TOOLBAR ===================== -->
+    <div class="toolbar">
+      <div class="wrap toolbar-row">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" class="search-input" type="text" placeholder="Search any term across all 9 chapters… (e.g. “synapse”, “REM”, “heuristic”)" autocomplete="off">
+          <div class="search-results" id="searchResults"></div>
+        </div>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn" id="printBtn" type="button" aria-label="Print study guide" title="Print / save as PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="wrap" id="chapters">
+
+      <!-- ===================== CHAPTER 1 ===================== -->
+      <section class="chapter ch1" id="ch1">
+        <div class="chapter-head">
+          <div class="chapter-num">01</div>
+          <div>
+            <p class="chapter-eyebrow">1879 → Present · Foundations</p>
+            <h2>The Evolution of Psychology</h2>
+            <p class="chapter-blurb">How psychology broke off from philosophy and physiology to become its own science, and the chain of "schools of thought" that fought over what the field should even study.</p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <details class="acc" open>
+            <summary>1.1 — From speculation to science (1879)</summary>
+            <div class="acc-body">
+              <p>Before 1879, questions about the mind belonged to philosophers and physiologists — there was no separate discipline called "psychology." That changed with <strong>Wilhelm Wundt</strong> (1832–1920) at the University of Leipzig, Germany. Wundt campaigned to make psychology its own independent science and, in 1879, established the first laboratory dedicated to studying it. That single event is conventionally treated as the birth of psychology as a science.</p>
+              <p>Wundt's program became famous enough that Leipzig was "the" place to study psychology, and his graduates fanned out to found new labs across Europe and North America. <strong>G. Stanley Hall</strong> (1846–1924), who studied under Wundt, established the first psychology lab in the United States at Johns Hopkins University in 1883. Between 1883 and 1893, 24 new labs opened across North America — most founded by students of Wundt, Hall, or William James.</p>
+              <div class="callout exam">A multiple-choice favourite is simply: <em>"Who founded the first psychology laboratory, and where?"</em> → Wilhelm Wundt, Leipzig, Germany, 1879.</div>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>1.2 — Structuralism vs. Functionalism: the first big fight</summary>
+            <div class="acc-body">
+              <p>Once psychology existed, its first major internal battle was over <em>what</em> it should study and how.</p>
+              <h5>Structuralism</h5>
+              <p>Led by <strong>Edward Titchener</strong> (a student of Wundt), structuralism tried to break consciousness down into its most basic elements — the way a chemist breaks a compound into atoms. Its main tool was <strong>introspection</strong>: carefully, systematically observing and reporting on one's own conscious experience.</p>
+              <h5>Functionalism</h5>
+              <p>Led by <strong>William James</strong>, functionalism asked a different question: not "what are the basic elements of the mind?" but "what is consciousness <em>for</em>?" — what function or purpose does it serve, especially from an evolutionary standpoint. This functional framing pushed the field toward studying mental testing, developmental patterns, and sex differences, and is thought to have helped attract the first women into the field of psychology.</p>
+              <div class="callout mix">Structuralism = breaking the mind into <em>parts</em> via introspection. Functionalism = asking what the mind is <em>for</em>. If a question mentions introspection, it's structuralism almost every time.</div>
+              <p><strong>Who won?</strong> Most historians give the edge to James and the functionalists, mainly because introspection has a fatal flaw: it offers no way for an outside observer to independently verify someone's self-report. Today almost no one identifies as a "structuralist" or "functionalist" — but applied psychology and behaviourism are considered descendants of functionalism's practical, real-world focus.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>1.3 — Behaviourism: psychology becomes the study of behaviour</summary>
+            <div class="acc-body">
+              <p><strong>John B. Watson</strong> (1878–1958) founded behaviourism in the early 1900s as a radical reorientation: psychology, he argued, should be the scientific study of <strong>behaviour</strong> — overt, observable responses and activities — and should abandon the study of consciousness altogether, since it can't be directly observed. A <strong>stimulus</strong> is any detectable input from the environment; behaviourism is built around <strong>stimulus–response (S-R) relationships</strong>.</p>
+              <p>Watson was an extreme environmentalist (nurture, not nature). His most quoted line: give him <em>"a dozen healthy infants… and my own special world to bring them up in,"</em> and he'd guarantee to train any one of them at random into any specialist he chose — doctor, lawyer, artist, even "beggar-man and thief."</p>
+              <p><strong>B.F. Skinner</strong> (1904–1990) revived and extended behaviourism decades later: environmental factors determine behaviour because responses followed by positive outcomes get repeated, and responses followed by negative outcomes don't. His book <em>Beyond Freedom and Dignity</em> stirred controversy by questioning the very idea of free will.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>1.4 — Freud and the unconscious</summary>
+            <div class="acc-body">
+              <p><strong>Sigmund Freud</strong> (1856–1939, Austria) founded the <strong>psychoanalytic</strong> school of thought, built around the idea that much of behaviour is driven by the <strong>unconscious</strong> — thoughts, memories, and desires below the surface of awareness that still exert powerful influence. Freud argued unconscious conflict, especially related to sexuality, plays a central role in behaviour. The ideas were (and remain) controversial, but they had an enormous influence on the field and on popular culture.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>1.5 — Humanism pushes back</summary>
+            <div class="acc-body">
+              <p>By the 1950s, a loose alliance of critics charged that both behaviourism (reducing people to S-R machines) and psychoanalysis (reducing people to unconscious drives) were de-humanizing. Out of that opposition came <strong>Humanism</strong>, led by <strong>Abraham Maslow</strong> (1908–1970) and <strong>Carl Rogers</strong> (1902–1987), which emphasized the unique, positive qualities of being human: freedom, personal growth, and self-actualization.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>1.6 — The cognitive, biological, and evolutionary turns</summary>
+            <div class="acc-body">
+              <p><strong>The return of cognition (1950s–60s):</strong> "Putting the psyche back in psychology" — researchers like Piaget, Chomsky, and Simon began applying rigorous scientific methods to internal mental events (<strong>cognition</strong> = the mental processes involved in acquiring knowledge), making cognitive psychology a dominant modern perspective.</p>
+              <p><strong>Biological psychology:</strong> behaviour explained through physiological processes. Landmark work includes James Olds (1956, electrical brain stimulation evokes emotional responses), Roger Sperry (1981, left/right brain specialization), and Donald Hebb (1949, "cell assemblies" describing neural networks).</p>
+              <p><strong>Evolutionary psychology</strong> (Buss; Daly &amp; Wilson; Cosmides &amp; Tooby, 1980s–90s): the premise that natural selection shapes behavioural patterns, not just physical ones — applied to mating preferences, jealousy, aggression, language, and personality. Influential, but criticized for being difficult to test rigorously.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>1.7 — Psychology's roots in Canada &amp; cultural diversity</summary>
+            <div class="acc-body">
+              <p><strong>James Mark Baldwin</strong> established the first experimental psychology lab in the British Empire at the University of Toronto in 1891, and helped found the American Psychological Association in 1892 (along with James Gibson Hume, also of U of T). The <strong>Canadian Psychological Association</strong> was founded in 1939. Important Canadian contributors include <strong>Brenda Milner</strong> and <strong>Donald Hebb</strong>.</p>
+              <p><strong>Ethnocentrism</strong> — viewing one's own group as superior and as the standard for judging others — shaped psychology's early history: most early research studied middle- and upper-class white men. Beginning in the 1980s, growing global interdependence and cultural diversity pushed the field toward studying how cultural factors shape behaviour.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>1.8 — Psychology today: seven organizing themes</summary>
+            <div class="acc-body">
+              <p>Psychology today is defined as <em>the science that studies behaviour and the physiological and cognitive processes that underlie it, and the profession that applies that knowledge to practical problems.</em> Research splits into seven major areas (personality, psychometrics, social, cognitive, physiological, developmental, experimental) and applied psychology into four (clinical, counselling, educational/school, industrial-organizational).</p>
+              <p>The textbook organizes the whole course around seven themes:</p>
+              <table class="dtable">
+                <tr><th>About psychology as a field</th><th>About psychology's subject matter</th></tr>
+                <tr><td>1. Psychology is empirical</td><td>4. Behaviour is determined by multiple causes</td></tr>
+                <tr><td>2. Psychology is theoretically diverse</td><td>5. Behaviour is shaped by cultural heritage</td></tr>
+                <tr><td>3. Psychology evolves in a socio-historical context</td><td>6. Behaviour is jointly influenced by heredity &amp; environment</td></tr>
+                <tr><td></td><td>7. People's experience of the world is highly subjective</td></tr>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <div class="diagram-block">
+          <h4>Diagram — Schools of thought, in order</h4>
+          <svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline of psychology's schools of thought from 1879 to present">
+            <line x1="40" y1="120" x2="720" y2="120" stroke="var(--line-strong)" stroke-width="2"/>
+            <g font-family="Inter, sans-serif">
+              <circle cx="60" cy="120" r="7" fill="hsl(252 55% 50%)"/>
+              <text x="60" y="100" font-size="11" fill="var(--ink-faint)" text-anchor="middle" font-family="IBM Plex Mono, monospace">1879</text>
+              <text x="60" y="148" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="middle">Wundt's lab</text>
+              <text x="60" y="163" font-size="10.5" fill="var(--ink-soft)" text-anchor="middle">birth of psych.</text>
+
+              <circle cx="190" cy="120" r="7" fill="hsl(224 55% 50%)"/>
+              <text x="190" y="100" font-size="11" fill="var(--ink-faint)" text-anchor="middle" font-family="IBM Plex Mono, monospace">1890s</text>
+              <text x="190" y="148" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="middle">Structuralism</text>
+              <text x="190" y="163" font-size="10.5" fill="var(--ink-soft)" text-anchor="middle">Titchener</text>
+
+              <circle cx="320" cy="120" r="7" fill="hsl(196 55% 48%)"/>
+              <text x="320" y="100" font-size="11" fill="var(--ink-faint)" text-anchor="middle" font-family="IBM Plex Mono, monospace">1890s</text>
+              <text x="320" y="148" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="middle">Functionalism</text>
+              <text x="320" y="163" font-size="10.5" fill="var(--ink-soft)" text-anchor="middle">James</text>
+
+              <circle cx="450" cy="120" r="7" fill="hsl(265 50% 52%)"/>
+              <text x="450" y="100" font-size="11" fill="var(--ink-faint)" text-anchor="middle" font-family="IBM Plex Mono, monospace">1900s</text>
+              <text x="450" y="148" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="middle">Behaviourism /</text>
+              <text x="450" y="163" font-size="10.5" fill="var(--ink-soft)" text-anchor="middle">Psychoanalysis</text>
+              <text x="450" y="177" font-size="10.5" fill="var(--ink-soft)" text-anchor="middle">Watson · Freud</text>
+
+              <circle cx="570" cy="120" r="7" fill="hsl(20 65% 52%)"/>
+              <text x="570" y="100" font-size="11" fill="var(--ink-faint)" text-anchor="middle" font-family="IBM Plex Mono, monospace">1950s</text>
+              <text x="570" y="148" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="middle">Humanism</text>
+              <text x="570" y="163" font-size="10.5" fill="var(--ink-soft)" text-anchor="middle">Maslow · Rogers</text>
+
+              <circle cx="690" cy="120" r="7" fill="hsl(30 70% 52%)"/>
+              <text x="690" y="100" font-size="11" fill="var(--ink-faint)" text-anchor="middle" font-family="IBM Plex Mono, monospace">1950s–now</text>
+              <text x="690" y="148" font-size="12" font-weight="600" fill="var(--ink)" text-anchor="middle">Cognitive ·</text>
+              <text x="690" y="163" font-size="10.5" fill="var(--ink-soft)" text-anchor="middle">Biological ·</text>
+              <text x="690" y="177" font-size="10.5" fill="var(--ink-soft)" text-anchor="middle">Evolutionary</text>
+            </g>
+          </svg>
+          <p class="diagram-cap">Each "school" wasn't replaced so much as layered — modern psychology still draws on all of these perspectives at once.</p>
+        </div>
+
+        <p class="section-label">Key terms — Chapter 1</p>
+        <div class="terms-grid">
+          <div class="term-card"><strong>Introspection</strong><span>Careful, systematic self-report of one's own conscious experience; the structuralists' main method.</span></div>
+          <div class="term-card"><strong>Structuralism</strong><span>School (Titchener) trying to break consciousness into basic elements via introspection.</span></div>
+          <div class="term-card"><strong>Functionalism</strong><span>School (James) studying the purpose/function of consciousness, especially adaptively.</span></div>
+          <div class="term-card"><strong>Behaviourism</strong><span>School (Watson, Skinner) defining psychology as the scientific study of observable behaviour.</span></div>
+          <div class="term-card"><strong>S-R psychology</strong><span>The behaviourist focus on stimulus–response relationships as the unit of analysis.</span></div>
+          <div class="term-card"><strong>Psychoanalytic theory</strong><span>Freud's school emphasizing unconscious conflict (often sexual) as a driver of behaviour.</span></div>
+          <div class="term-card"><strong>Unconscious</strong><span>Thoughts, memories, and desires below conscious awareness that still influence behaviour.</span></div>
+          <div class="term-card"><strong>Humanism</strong><span>School (Maslow, Rogers) emphasizing freedom, growth, and the dignity of human experience.</span></div>
+          <div class="term-card"><strong>Cognition</strong><span>Mental processes involved in acquiring knowledge — perceiving, thinking, remembering.</span></div>
+          <div class="term-card"><strong>Evolutionary psychology</strong><span>Explains behavioural patterns (mating, aggression, etc.) as products of natural selection.</span></div>
+          <div class="term-card"><strong>Ethnocentrism</strong><span>Viewing one's own group as superior and as the standard for judging others.</span></div>
+          <div class="term-card"><strong>Empiricism</strong><span>The view that knowledge comes from observation and evidence — psychology's core commitment.</span></div>
+        </div>
+
+        <div class="quiz-block" data-chapter="1">
+          <div class="quiz-head"><h4>Quick check — Chapter 1</h4><span class="quiz-score" data-score-for="1">0/5</span></div>
+
+          <div class="quiz-q" data-answer="b">
+            <p class="q-text">1. Wundt established the first psychology laboratory in...</p>
+            <div class="q-opts">
+              <button data-opt="a">London, 1850</button>
+              <button data-opt="b">Leipzig, 1879</button>
+              <button data-opt="c">Baltimore, 1883</button>
+              <button data-opt="d">Vienna, 1900</button>
+            </div>
+            <p class="q-explain">Correct answer: Leipzig, 1879 — Wundt's lab at the University of Leipzig marks the conventional "birth" of psychology as a science.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="c">
+            <p class="q-text">2. A researcher uses careful self-report to break conscious experience into basic elements. This is closest to...</p>
+            <div class="q-opts">
+              <button data-opt="a">Functionalism</button>
+              <button data-opt="b">Behaviourism</button>
+              <button data-opt="c">Structuralism</button>
+              <button data-opt="d">Humanism</button>
+            </div>
+            <p class="q-explain">Correct answer: Structuralism — introspection used to find the "elements" of consciousness is Titchener's structuralist method.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="a">
+            <p class="q-text">3. "Give me a dozen healthy infants… I'll guarantee to train any one at random" is most associated with...</p>
+            <div class="q-opts">
+              <button data-opt="a">John B. Watson</button>
+              <button data-opt="b">Sigmund Freud</button>
+              <button data-opt="c">William James</button>
+              <button data-opt="d">Carl Rogers</button>
+            </div>
+            <p class="q-explain">Correct answer: John B. Watson — an extreme statement of behaviourism's nurture-only position.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="d">
+            <p class="q-text">4. Humanism emerged in the 1950s largely as a reaction against...</p>
+            <div class="q-opts">
+              <button data-opt="a">Structuralism and functionalism</button>
+              <button data-opt="b">Cognitive and biological psychology</button>
+              <button data-opt="c">Evolutionary psychology</button>
+              <button data-opt="d">Behaviourism and psychoanalysis</button>
+            </div>
+            <p class="q-explain">Correct answer: Behaviourism and psychoanalysis — both were criticized as "de-humanizing," which sparked humanism (Maslow, Rogers).</p>
+          </div>
+
+          <div class="quiz-q" data-answer="b">
+            <p class="q-text">5. The first psychology lab in the British Empire was established at the University of Toronto in 1891 by...</p>
+            <div class="q-opts">
+              <button data-opt="a">Donald Hebb</button>
+              <button data-opt="b">James Mark Baldwin</button>
+              <button data-opt="c">Brenda Milner</button>
+              <button data-opt="d">G. Stanley Hall</button>
+            </div>
+            <p class="q-explain">Correct answer: James Mark Baldwin — also a co-founder of the APA in 1892.</p>
+          </div>
+        </div>
+
+        <div class="chapter-meta-row">
+          <label class="reviewed-toggle"><input type="checkbox" data-progress-ch="1"> Mark Chapter 1 as reviewed</label>
+        </div>
+      </section>
+
+      <!-- ===================== CHAPTER 2 ===================== -->
+      <section class="chapter ch2" id="ch2">
+        <div class="chapter-head">
+          <div class="chapter-num">02</div>
+          <div>
+            <p class="chapter-eyebrow">Tools of the trade</p>
+            <h2>The Research Enterprise in Psychology</h2>
+            <p class="chapter-blurb">How psychologists actually find things out — the logic of experiments, the methods that can't prove causation, and the statistics used to decide whether a finding is real.</p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <details class="acc" open>
+            <summary>2.1 — The scientific approach: a search for laws</summary>
+            <div class="acc-body">
+              <p>Science rests on the basic assumption that events are governed by some lawful order — they aren't random or arbitrary. Good research design exists to eliminate bias and avoid relying on subjective impressions (the historical example: <strong>prefrontal lobotomy</strong> was widely used to treat schizophrenia before controlled studies showed it didn't work).</p>
+              <p>Science has three goals: <strong>(1) measurement and description</strong>, <strong>(2) understanding and prediction</strong>, and <strong>(3) application and control</strong>.</p>
+              <h5>How theories get tested</h5>
+              <p>A good theory generates many testable <strong>hypotheses</strong>. A study usually tests just one or a few. If evidence supports the hypothesis, confidence in the theory grows; if not, the theory may be revised or eventually discarded. Theory-building is therefore gradual, not a single decisive experiment.</p>
+              <h5>Terminology you'll be tested on</h5>
+              <ul>
+                <li><strong>Operational definitions</strong> — precisely specifying what is meant by a variable (e.g., defining "aggression" as the number of times a participant presses a buzzer).</li>
+                <li><strong>Participants / subjects</strong> — the organisms whose behaviour is systematically observed.</li>
+                <li><strong>Data collection techniques</strong> — methods for empirical measurement.</li>
+                <li><strong>Statistics</strong> — math used to analyze data and decide whether hypotheses were supported.</li>
+                <li><strong>Research methods</strong> — general strategies for conducting studies.</li>
+              </ul>
+              <p>Five steps in a scientific investigation: formulate a testable hypothesis → select a research method/design → collect data → analyze data and draw conclusions → report findings (at conferences, in peer-reviewed journals).</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>2.2 — The scientific toolbox: five core methods</summary>
+            <div class="acc-body">
+              <table class="dtable">
+                <tr><th>Method</th><th>What it is</th><th>Strength / weakness</th></tr>
+                <tr><td><strong>Naturalistic observation</strong></td><td>Watching behaviour unfold in real-world settings</td><td>High <em>external validity</em> (generalizes well); low <em>internal validity</em> (can't infer cause-and-effect)</td></tr>
+                <tr><td><strong>Case study</strong></td><td>In-depth study of one or a few people over time</td><td>Great for rare conditions / "existence proofs"; trades breadth for depth, can be anecdotal</td></tr>
+                <tr><td><strong>Self-report / surveys</strong></td><td>Asking people directly about traits, opinions, abilities</td><td>Needs random selection, validity, and reliability to be accurate</td></tr>
+                <tr><td><strong>Correlational design</strong></td><td>Measuring how two variables relate, without manipulating either</td><td>Reveals associations but never causation</td></tr>
+                <tr><td><strong>Experimental design</strong></td><td>Manipulating one variable under controlled conditions</td><td>The only method that can establish cause-and-effect</td></tr>
+              </table>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>2.3 — Experiments: the logic of cause and effect</summary>
+            <div class="acc-body">
+              <p>An <strong>experiment</strong> manipulates one variable under controlled conditions to see how it affects another. The <strong>independent variable (IV)</strong> is the one the researcher manipulates; the <strong>dependent variable (DV)</strong> is the one affected by that manipulation — the question is always "how does X (IV) affect Y (DV)?"</p>
+              <p>The <strong>experimental group</strong> receives the special treatment related to the IV; the <strong>control group</strong> is treated identically except for that manipulation. Logic: if two groups are alike in every respect (achieved through <strong>random assignment</strong>) and only the IV differs, then any resulting difference between the groups must be caused by the IV — unless an <strong>extraneous</strong> or <strong>confounding variable</strong> snuck in.</p>
+              <h5>Variations on the basic design</h5>
+              <ul>
+                <li>Expose a single group to two conditions (reduces extraneous variation between groups)</li>
+                <li>Manipulate more than one IV at once — this lets researchers study <strong>interactions</strong> between variables (with two IVs you need four groups/conditions, not two)</li>
+                <li>Measure more than one DV for a fuller picture of the IV's effects</li>
+              </ul>
+              <div class="callout exam">Advantage of experiments: only method that supports cause-and-effect conclusions. Disadvantage: artificial settings and ethical/practical limits — which is why <strong>field experiments</strong> (real-world settings, manipulated IV) exist as a middle ground.</div>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>2.4 — Descriptive statistics: typical scores and spread</summary>
+            <div class="acc-body">
+              <p><strong>Measures of central tendency</strong> — the "typical" score in a distribution:</p>
+              <ul>
+                <li><strong>Mean</strong> — arithmetic average</li>
+                <li><strong>Median</strong> — the middle score</li>
+                <li><strong>Mode</strong> — the most frequent score</li>
+              </ul>
+              <p>These usually converge, but not always — when a distribution is skewed by extreme outliers (think: average income in a room before and after a billionaire walks in), the median is often the more informative number.</p>
+              <p><strong>Variability</strong> describes how spread out scores are. The <strong>standard deviation (SD)</strong> is the standard numerical depiction of variability — high SD means scores are spread widely around the mean, low SD means they cluster tightly.</p>
+              <p>In a <strong>normal distribution</strong> (bell curve), roughly <strong>68.26%</strong> of cases fall within ±1 SD of the mean, <strong>13.59%</strong> more fall between 1 and 2 SD away, and just <strong>2.14%</strong> fall between 2 and 3 SD away (each side). This 68–95–99.7-ish breakdown shows up again in Chapter 9 for IQ scores.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>2.5 — Correlation: prediction, not causation</summary>
+            <div class="acc-body">
+              <p>A <strong>correlation coefficient</strong> is a number from <strong>–1.00 to +1.00</strong> that expresses how strongly two variables are related. The sign tells you the direction (positive = both rise/fall together; negative = one rises as the other falls); the closer the number is to ±1.00, the stronger the relationship.</p>
+              <p>Higher correlations mean better prediction — SAT/ACT scores are moderately correlated with first-year GPA, for example. But correlation never proves causation. The classic illustration: foot size and vocabulary are positively correlated in children — not because bigger feet cause bigger vocabularies, but because a <strong>third variable</strong> (age) drives both. This is the <strong>third-variable problem</strong>: if X and Y are correlated, X might cause Y, Y might cause X, or some hidden Z might cause both.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>2.6 — Inferential statistics &amp; meta-analysis</summary>
+            <div class="acc-body">
+              <p><strong>Inferential statistics</strong> are used for hypothesis testing: do the observed findings actually support the hypothesis, or could they just be due to chance? A result is <strong>statistically significant</strong> when the probability that it occurred by chance alone is very low — conventionally, less than 5 chances in 100 (the <strong>.05 level</strong>).</p>
+              <p>A <strong>meta-analysis</strong> is a "study of studies" — it statistically combines the results of many studies asking the same question to estimate the size and consistency of an effect, which is more powerful than relying on any single study.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>2.7 — Where research goes wrong</summary>
+            <div class="acc-body">
+              <ul>
+                <li><strong>Sampling bias</strong> — when a sample doesn't represent the population it's drawn from. Psychology has been criticized for over-relying on <strong>WEIRD</strong> samples (Western, Educated, Industrialized, Rich, Democratic).</li>
+                <li><strong>Placebo effects</strong> — improvement caused by the expectation of treatment, not the treatment itself.</li>
+                <li><strong>Social desirability bias</strong> — participants answer self-report measures in ways that make them look good.</li>
+                <li><strong>Response set</strong> — a habitual way of answering (e.g., always picking "agree") that distorts results.</li>
+                <li><strong>Experimenter bias</strong> — researchers' expectations unintentionally influence the outcome or its interpretation.</li>
+                <li><strong>The double-blind solution</strong> — neither participants nor the researchers interacting with them know who is in which group, which controls for both placebo effects and experimenter bias at once.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>2.8 — Research ethics</summary>
+            <div class="acc-body">
+              <p>The <strong>Tuskegee syphilis study</strong> (1932–1972) is the textbook cautionary tale: researchers tracked the course of syphilis in Black men without ever treating them, even after treatment became available — a profound ethical violation that still shapes how research ethics are taught today.</p>
+              <p>Modern ethical questions include the use of deception and the use of animals in research — both remain debated among psychologists and the public. Standards are now enforced by bodies like the <strong>American Psychological Association (APA)</strong> and the <strong>Canadian Psychological Association (CPA)</strong>, which require:</p>
+              <ul>
+                <li>Review by a <strong>Research Ethics Board (REB)</strong></li>
+                <li><strong>Informed consent</strong> before participation</li>
+                <li>Weighing risks vs. benefits</li>
+                <li>Protection from harm</li>
+                <li>Justification for any deception used</li>
+                <li><strong>Debriefing</strong> participants afterward — explaining the true purpose of the study and addressing any deception</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="diagram-block">
+          <h4>Diagram — Reading a scatterplot</h4>
+          <svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three scatterplots showing positive, negative, and zero correlation">
+            <g font-family="Inter, sans-serif" font-size="11" fill="var(--ink-soft)">
+              <g transform="translate(20,10)">
+                <text x="100" y="14" text-anchor="middle" font-weight="600" fill="var(--ink)">Positive (≈ +0.85)</text>
+                <line x1="20" y1="170" x2="200" y2="170" stroke="var(--line-strong)"/>
+                <line x1="20" y1="170" x2="20" y2="30" stroke="var(--line-strong)"/>
+                <g fill="hsl(224 60% 52%)">
+                  <circle cx="35" cy="150" r="3.5"/><circle cx="55" cy="145" r="3.5"/><circle cx="60" cy="130" r="3.5"/><circle cx="80" cy="125" r="3.5"/>
+                  <circle cx="95" cy="110" r="3.5"/><circle cx="110" cy="100" r="3.5"/><circle cx="120" cy="90" r="3.5"/><circle cx="140" cy="80" r="3.5"/>
+                  <circle cx="155" cy="65" r="3.5"/><circle cx="175" cy="55" r="3.5"/><circle cx="185" cy="45" r="3.5"/>
+                </g>
+                <line x1="25" y1="160" x2="190" y2="42" stroke="hsl(224 60% 52%)" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"/>
+              </g>
+              <g transform="translate(280,10)">
+                <text x="100" y="14" text-anchor="middle" font-weight="600" fill="var(--ink)">Negative (≈ –0.85)</text>
+                <line x1="20" y1="170" x2="200" y2="170" stroke="var(--line-strong)"/>
+                <line x1="20" y1="170" x2="20" y2="30" stroke="var(--line-strong)"/>
+                <g fill="hsl(20 65% 52%)">
+                  <circle cx="35" cy="45" r="3.5"/><circle cx="50" cy="60" r="3.5"/><circle cx="65" cy="55" r="3.5"/><circle cx="80" cy="75" r="3.5"/>
+                  <circle cx="95" cy="90" r="3.5"/><circle cx="110" cy="95" r="3.5"/><circle cx="125" cy="110" r="3.5"/><circle cx="145" cy="125" r="3.5"/>
+                  <circle cx="160" cy="135" r="3.5"/><circle cx="175" cy="150" r="3.5"/><circle cx="185" cy="155" r="3.5"/>
+                </g>
+                <line x1="25" y1="42" x2="190" y2="158" stroke="hsl(20 65% 52%)" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"/>
+              </g>
+              <g transform="translate(540,10)">
+                <text x="100" y="14" text-anchor="middle" font-weight="600" fill="var(--ink)">Near zero (≈ 0.05)</text>
+                <line x1="20" y1="170" x2="200" y2="170" stroke="var(--line-strong)"/>
+                <line x1="20" y1="170" x2="20" y2="30" stroke="var(--line-strong)"/>
+                <g fill="var(--ink-faint)">
+                  <circle cx="40" cy="120" r="3.5"/><circle cx="55" cy="60" r="3.5"/><circle cx="70" cy="140" r="3.5"/><circle cx="85" cy="90" r="3.5"/>
+                  <circle cx="100" cy="50" r="3.5"/><circle cx="115" cy="130" r="3.5"/><circle cx="130" cy="70" r="3.5"/><circle cx="145" cy="150" r="3.5"/>
+                  <circle cx="160" cy="100" r="3.5"/><circle cx="175" cy="45" r="3.5"/><circle cx="185" cy="115" r="3.5"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+          <p class="diagram-cap">The tighter the dots hug a line, the stronger the correlation — regardless of which direction the line tilts. A flat scatter (right) means the two variables aren't predictably related at all.</p>
+        </div>
+
+        <p class="section-label">Key terms — Chapter 2</p>
+        <div class="terms-grid">
+          <div class="term-card"><strong>Hypothesis</strong><span>A specific, testable prediction derived from a theory.</span></div>
+          <div class="term-card"><strong>Operational definition</strong><span>A precise specification of exactly what is meant by a variable.</span></div>
+          <div class="term-card"><strong>Independent variable (IV)</strong><span>The variable the researcher manipulates.</span></div>
+          <div class="term-card"><strong>Dependent variable (DV)</strong><span>The variable measured for change caused by the IV.</span></div>
+          <div class="term-card"><strong>Confounding variable</strong><span>An uncontrolled factor that could explain the results instead of the IV.</span></div>
+          <div class="term-card"><strong>Naturalistic observation</strong><span>Observing behaviour in real-world settings without manipulation.</span></div>
+          <div class="term-card"><strong>Correlation coefficient</strong><span>A number from –1.00 to +1.00 expressing the strength/direction of a relationship.</span></div>
+          <div class="term-card"><strong>Third-variable problem</strong><span>A hidden variable may explain a correlation between two other variables.</span></div>
+          <div class="term-card"><strong>Statistical significance</strong><span>Findings unlikely to be due to chance (conventionally p &lt; .05).</span></div>
+          <div class="term-card"><strong>Standard deviation</strong><span>A numerical measure of how spread out scores are around the mean.</span></div>
+          <div class="term-card"><strong>Double-blind study</strong><span>Neither participant nor researcher knows group assignment, controlling for bias.</span></div>
+          <div class="term-card"><strong>Meta-analysis</strong><span>Statistically combining many studies on the same question into one estimate.</span></div>
+          <div class="term-card"><strong>Informed consent</strong><span>Participants agree to take part after learning what's involved.</span></div>
+          <div class="term-card"><strong>Debriefing</strong><span>Explaining a study's true purpose to participants afterward.</span></div>
+        </div>
+
+        <div class="quiz-block" data-chapter="2">
+          <div class="quiz-head"><h4>Quick check — Chapter 2</h4><span class="quiz-score" data-score-for="2">0/5</span></div>
+
+          <div class="quiz-q" data-answer="c">
+            <p class="q-text">1. A psychologist manipulates study time (1 hr vs. 3 hr) and measures test scores. The independent variable is...</p>
+            <div class="q-opts">
+              <button data-opt="a">Test scores</button>
+              <button data-opt="b">The participants</button>
+              <button data-opt="c">Study time</button>
+              <button data-opt="d">The hypothesis</button>
+            </div>
+            <p class="q-explain">Correct answer: Study time — it's the variable being manipulated by the researcher. Test scores are the dependent variable.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="b">
+            <p class="q-text">2. Which method offers the highest external validity but the lowest ability to determine cause and effect?</p>
+            <div class="q-opts">
+              <button data-opt="a">True experiment</button>
+              <button data-opt="b">Naturalistic observation</button>
+              <button data-opt="c">Field experiment</button>
+              <button data-opt="d">Double-blind trial</button>
+            </div>
+            <p class="q-explain">Correct answer: Naturalistic observation — realistic, generalizable findings, but no manipulation means no causal claims.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="d">
+            <p class="q-text">3. A correlation of –0.78 between two variables means...</p>
+            <div class="q-opts">
+              <button data-opt="a">There is no meaningful relationship</button>
+              <button data-opt="b">One variable causes the other</button>
+              <button data-opt="c">It's a weaker relationship than +0.40</button>
+              <button data-opt="d">A strong relationship where one variable rises as the other falls</button>
+            </div>
+            <p class="q-explain">Correct answer: A strong relationship where one rises as the other falls — the magnitude (0.78) shows strength; the sign shows direction.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="a">
+            <p class="q-text">4. Neither the participant nor the experimenter interacting with them knows who got the real treatment. This design controls for placebo effects AND...</p>
+            <div class="q-opts">
+              <button data-opt="a">Experimenter bias</button>
+              <button data-opt="b">Sampling bias</button>
+              <button data-opt="c">Confounding variables</button>
+              <button data-opt="d">The third-variable problem</button>
+            </div>
+            <p class="q-explain">Correct answer: Experimenter bias — that's exactly what makes it "double" blind rather than single blind.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="c">
+            <p class="q-text">5. The Tuskegee study is most commonly cited in psychology courses as an example of...</p>
+            <div class="q-opts">
+              <button data-opt="a">A successful double-blind design</button>
+              <button data-opt="b">The placebo effect</button>
+              <button data-opt="c">A severe research ethics violation</button>
+              <button data-opt="d">Sampling bias</button>
+            </div>
+            <p class="q-explain">Correct answer: A severe research ethics violation — withholding known treatment from participants for decades, without consent.</p>
+          </div>
+        </div>
+
+        <div class="chapter-meta-row">
+          <label class="reviewed-toggle"><input type="checkbox" data-progress-ch="2"> Mark Chapter 2 as reviewed</label>
+        </div>
+      </section>
+
+      <!-- ===================== CHAPTER 3 ===================== -->
+      <section class="chapter ch3" id="ch3">
+        <div class="chapter-head">
+          <div class="chapter-num">03</div>
+          <div>
+            <p class="chapter-eyebrow">The hardware</p>
+            <h2>The Biological Bases of Behaviour</h2>
+            <p class="chapter-blurb">From a single neuron firing to the whole brain, nervous system, and endocrine system — plus how genes and environment jointly shape who we become.</p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <details class="acc" open>
+            <summary>3.1 — The neuron: communication's basic hardware</summary>
+            <div class="acc-body">
+              <p>Nervous tissue is built from two cell types: <strong>glia</strong>, which provide structural support, insulation, and communication assistance, and <strong>neurons</strong>, which actually do the communicating. A neuron has a <strong>soma</strong> (cell body), <strong>dendrites</strong> (which receive signals), and an <strong>axon</strong> (which transmits signals away from the cell). The <strong>myelin sheath</strong> wraps around many axons and speeds up transmission; at the end of the axon, <strong>terminal buttons</strong> secrete chemical messengers called <strong>neurotransmitters</strong> across the <strong>synapse</strong> — the point where one neuron connects to the next.</p>
+              <h5>The neural impulse</h5>
+              <p>Hodgkin &amp; Huxley (1952), working with squid axons, showed that a resting neuron holds a <strong>negative charge inside relative to outside</strong> — about <strong>–70 millivolts</strong>, called the <strong>resting potential</strong>. When stimulated enough, the cell membrane briefly opens and positively charged sodium ions rush in, flipping the charge and sending an electrical shift racing down the axon: the <strong>action potential</strong>. Action potentials follow the <strong>all-or-none law</strong> — a neuron either fires at full strength or doesn't fire at all; there's no "partial" action potential.</p>
+              <h5>Crossing the synapse</h5>
+              <p>When an impulse reaches the terminal buttons, it triggers release of neurotransmitters from <strong>synaptic vesicles</strong> in the <strong>presynaptic neuron</strong>. These diffuse across the <strong>synaptic cleft</strong> and bind to <strong>receptor sites</strong> on the <strong>postsynaptic neuron</strong> — like a key fitting only a matching lock. This binding produces a <strong>postsynaptic potential (PSP)</strong>, which (unlike the action potential) is graded, not all-or-none — it simply changes the <em>probability</em> that the receiving neuron will fire. A positive voltage shift is an <strong>excitatory PSP (EPSP)</strong>; a negative shift is an <strong>inhibitory PSP (IPSP)</strong>.</p>
+              <p>One neuron receives input from thousands of others, so it must integrate — EPSPs and IPSPs add up and balance out. Patterns of neurons that fire together or in sequence form <strong>neural networks</strong>. Synaptic connections are also dynamic: <strong>synaptic pruning</strong> — the elimination of less-active synapses — peaks around age one and continues to decline across the lifespan.</p>
+              <p>Roughly 15–20 neurotransmitters are currently known. An <strong>agonist</strong> mimics a neurotransmitter's action at the receptor; an <strong>antagonist</strong> blocks or opposes it.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>3.2 — Organization of the nervous system</summary>
+            <div class="acc-body">
+              <p>The nervous system splits first into the <strong>central nervous system (CNS)</strong> — brain and spinal cord — and the <strong>peripheral nervous system (PNS)</strong> — everything outside it.</p>
+              <ul>
+                <li>The PNS has two branches: the <strong>somatic nervous system</strong> (voluntary muscles and sensory receptors) and the <strong>autonomic nervous system (ANS)</strong> (automatic, involuntary functions).</li>
+                <li>The ANS itself splits into <strong>sympathetic</strong> ("go" — fight-or-flight, mobilizes resources) and <strong>parasympathetic</strong> ("stop" — conserves resources, calms the body down) divisions.</li>
+                <li><strong>Afferent</strong> nerves carry signals <em>toward</em> the CNS; <strong>efferent</strong> nerves carry signals <em>away from</em> it.</li>
+              </ul>
+              <div class="callout hook">Afferent = <em>arrives</em> at the brain (incoming/sensory). Efferent = <em>exits</em> the brain (outgoing/motor).</div>
+              <h5>How researchers look inside the brain</h5>
+              <table class="dtable">
+                <tr><th>Technique</th><th>What it shows</th></tr>
+                <tr><td>EEG</td><td>Electrical activity patterns over time (great timing, poor location)</td></tr>
+                <tr><td>Lesioning / damage studies</td><td>What's lost when a specific brain area is destroyed</td></tr>
+                <tr><td>Transcranial Magnetic Stimulation (TMS)</td><td>Magnetic pulses temporarily increase or decrease excitability in a localized area (penetrates ~2 cm)</td></tr>
+                <tr><td>Electrical Stimulation (ESB)</td><td>Direct electrical stimulation of brain tissue</td></tr>
+                <tr><td>CT (CAT) scan</td><td>Computer-enhanced X-ray "slices" — shows structure</td></tr>
+                <tr><td>PET scan</td><td>Shows brain <em>activity</em> via metabolism/blood flow</td></tr>
+                <tr><td>MRI</td><td>High-resolution structural images using magnetic fields</td></tr>
+              </table>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>3.3 — Brain regions &amp; the cerebral cortex</summary>
+            <div class="acc-body">
+              <p>The brain is traditionally divided into three regions:</p>
+              <ul>
+                <li><strong>Hindbrain</strong> — vital functions; includes the medulla, pons, and cerebellum</li>
+                <li><strong>Midbrain</strong> — sensory functions; dopaminergic projections, the reticular activating system</li>
+                <li><strong>Forebrain</strong> — emotion and complex thought; includes the thalamus, hypothalamus, limbic system, and cerebrum/cerebral cortex</li>
+              </ul>
+              <p>The <strong>cerebrum</strong> is split into two <strong>cerebral hemispheres</strong> connected by a thick band of fibres, the <strong>corpus callosum</strong>. Broadly, the <strong>left hemisphere</strong> handles verbal processing (language, speech, reading, writing) and the <strong>right hemisphere</strong> handles nonverbal processing (spatial, musical, visual recognition).</p>
+              <p>Each hemisphere has <strong>four lobes</strong>:</p>
+              <table class="dtable">
+                <tr><th>Lobe</th><th>Main job</th></tr>
+                <tr><td><strong>Occipital</strong></td><td>Vision</td></tr>
+                <tr><td><strong>Parietal</strong></td><td>Somatosensory processing (touch, body position)</td></tr>
+                <tr><td><strong>Temporal</strong></td><td>Hearing/auditory processing</td></tr>
+                <tr><td><strong>Frontal</strong></td><td>Movement, executive control / planning</td></tr>
+              </table>
+              <p>Two key language regions sit in the left hemisphere: <strong>Broca's area</strong> (speech <em>production</em>) and <strong>Wernicke's area</strong> (language <em>comprehension</em>).</p>
+              <div class="callout mix">Broca's = <strong>B</strong>roken speech production (can understand, can't speak fluently). Wernicke's = <strong>W</strong>ords without meaning (can speak fluently, but comprehension is broken).</div>
+              <p><strong>Split-brain research</strong> (severing the corpus callosum) revealed striking <strong>hemispheric specialization / cerebral laterality</strong> — each hemisphere can be tested somewhat independently when they're disconnected.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>3.4 — The endocrine system</summary>
+            <div class="acc-body">
+              <p><strong>Hormones</strong> are chemical messengers released into the bloodstream by endocrine glands, in pulsatile bursts, regulated by negative feedback loops.</p>
+              <table class="dtable">
+                <tr><th>Gland</th><th>Role</th></tr>
+                <tr><td><strong>Pituitary</strong></td><td>The "master gland" — growth hormone, regulates other glands</td></tr>
+                <tr><td><strong>Thyroid</strong></td><td>Metabolic rate</td></tr>
+                <tr><td><strong>Adrenal</strong></td><td>Salt and carbohydrate metabolism (also stress hormones)</td></tr>
+                <tr><td><strong>Pancreas</strong></td><td>Sugar metabolism</td></tr>
+                <tr><td><strong>Gonads</strong></td><td>Sex hormones</td></tr>
+              </table>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>3.5 — Behavioural genetics</summary>
+            <div class="acc-body">
+              <p><strong>Behavioural genetics</strong> studies how genetic factors influence behavioural traits. Human cells carry 46 <strong>chromosomes</strong> in 23 pairs (sex cells carry 23 single chromosomes); each chromosome holds thousands of <strong>genes</strong>, also paired. Genes can be <strong>dominant</strong> or <strong>recessive</strong>, and an individual can be <strong>homozygous</strong> (matching gene pair) or <strong>heterozygous</strong> (mismatched pair). A <strong>genotype</strong> is the underlying genetic makeup; a <strong>phenotype</strong> is the observable expression of it. Most psychological traits are <strong>polygenic</strong> — influenced by many genes acting together, not just one.</p>
+              <h5>Research methods</h5>
+              <ul>
+                <li><strong>Family studies</strong> — "does it run in the family?"</li>
+                <li><strong>Twin studies</strong> — comparing <strong>identical (monozygotic)</strong> vs. <strong>fraternal (dizygotic)</strong> twins on a trait. If heredity matters, identical twins (who share ~100% of genes) should resemble each other more than fraternal twins (who share ~50%, like any siblings).</li>
+                <li><strong>Adoption studies</strong> — comparing adopted children to both their biological and adoptive parents</li>
+                <li><strong>Genetic mapping</strong> — locating specific genes</li>
+              </ul>
+              <p>The modern consensus is an <strong>interactionist model</strong>: as researcher Richard Rose put it, <em>"we inherit dispositions, not destinies."</em> <strong>Epigenetics</strong> — how environment can switch genes on or off without changing the underlying DNA sequence — is an increasingly important piece of this picture.</p>
+              <h5>Evolutionary basis of behaviour</h5>
+              <p>Built on Darwin's natural selection, with <strong>reproductive success</strong> as the key currency. Behavioural adaptations include the fight-or-flight response, taste preferences, and patterns of parental investment and mating. <strong>Genetic drift</strong> and <strong>mutations</strong> also contribute to how traits change across generations.</p>
+            </div>
+          </details>
+        </div>
+
+        <p class="section-label">Key terms — Chapter 3</p>
+        <div class="terms-grid">
+          <div class="term-card"><strong>Neuron</strong><span>A nerve cell specialized for communication; the basic unit of the nervous system.</span></div>
+          <div class="term-card"><strong>Glia</strong><span>Cells that support, insulate, and assist communication between neurons.</span></div>
+          <div class="term-card"><strong>Synapse</strong><span>The junction where one neuron communicates with the next via neurotransmitters.</span></div>
+          <div class="term-card"><strong>Action potential</strong><span>The all-or-none electrical impulse that travels down an axon.</span></div>
+          <div class="term-card"><strong>Resting potential</strong><span>A neuron's charge (~ –70mV) when not firing.</span></div>
+          <div class="term-card"><strong>Neurotransmitter</strong><span>A chemical messenger released at the synapse that binds to receptor sites.</span></div>
+          <div class="term-card"><strong>Agonist / Antagonist</strong><span>Drugs that mimic (agonist) or block (antagonist) a neurotransmitter's action.</span></div>
+          <div class="term-card"><strong>CNS / PNS</strong><span>Central nervous system (brain + spinal cord) vs. peripheral nervous system (everything else).</span></div>
+          <div class="term-card"><strong>Sympathetic / Parasympathetic</strong><span>"Go" (fight-or-flight) vs. "stop" (rest/digest) branches of the autonomic NS.</span></div>
+          <div class="term-card"><strong>Limbic system</strong><span>Forebrain structures (incl. hypothalamus) central to emotion and motivation.</span></div>
+          <div class="term-card"><strong>Corpus callosum</strong><span>The fibre bridge connecting the two cerebral hemispheres.</span></div>
+          <div class="term-card"><strong>Broca's / Wernicke's area</strong><span>Left-hemisphere regions for speech production vs. language comprehension.</span></div>
+          <div class="term-card"><strong>Endocrine system</strong><span>Glands that release hormones into the bloodstream.</span></div>
+          <div class="term-card"><strong>Genotype / Phenotype</strong><span>Underlying genetic makeup vs. its observable expression.</span></div>
+          <div class="term-card"><strong>Monozygotic / Dizygotic twins</strong><span>Identical (same genes) vs. fraternal (≈50% shared genes) twins.</span></div>
+          <div class="term-card"><strong>Epigenetics</strong><span>How environment can switch genes on/off without altering the DNA sequence.</span></div>
+        </div>
+
+        <div class="quiz-block" data-chapter="3">
+          <div class="quiz-head"><h4>Quick check — Chapter 3</h4><span class="quiz-score" data-score-for="3">0/5</span></div>
+
+          <div class="quiz-q" data-answer="b">
+            <p class="q-text">1. The all-or-none law applies to...</p>
+            <div class="q-opts">
+              <button data-opt="a">The postsynaptic potential</button>
+              <button data-opt="b">The action potential</button>
+              <button data-opt="c">Hormone release</button>
+              <button data-opt="d">Synaptic pruning</button>
+            </div>
+            <p class="q-explain">Correct answer: The action potential — it either fires fully or not at all. PSPs are graded, not all-or-none.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="c">
+            <p class="q-text">2. A patient can speak fluently but their sentences don't make sense, and they struggle to understand others. Damage is most likely in...</p>
+            <div class="q-opts">
+              <button data-opt="a">Broca's area</button>
+              <button data-opt="b">The occipital lobe</button>
+              <button data-opt="c">Wernicke's area</button>
+              <button data-opt="d">The cerebellum</button>
+            </div>
+            <p class="q-explain">Correct answer: Wernicke's area — comprehension is broken, but fluent (if meaningless) speech production is intact.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="a">
+            <p class="q-text">3. The sympathetic nervous system is best described as the body's...</p>
+            <div class="q-opts">
+              <button data-opt="a">"Go" / fight-or-flight system</button>
+              <button data-opt="b">"Stop" / rest-and-digest system</button>
+              <button data-opt="c">Voluntary muscle control system</button>
+              <button data-opt="d">Memory storage system</button>
+            </div>
+            <p class="q-explain">Correct answer: "Go" / fight-or-flight — the parasympathetic branch is the "stop"/calming system.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="d">
+            <p class="q-text">4. Comparing identical and fraternal twins to estimate genetic influence on a trait is an example of a...</p>
+            <div class="q-opts">
+              <button data-opt="a">Case study</button>
+              <button data-opt="b">Adoption study</button>
+              <button data-opt="c">Field experiment</button>
+              <button data-opt="d">Twin study</button>
+            </div>
+            <p class="q-explain">Correct answer: Twin study — comparing monozygotic vs. dizygotic resemblance is the defining feature.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="b">
+            <p class="q-text">5. Which lobe processes vision?</p>
+            <div class="q-opts">
+              <button data-opt="a">Frontal</button>
+              <button data-opt="b">Occipital</button>
+              <button data-opt="c">Temporal</button>
+              <button data-opt="d">Parietal</button>
+            </div>
+            <p class="q-explain">Correct answer: Occipital — at the back of the brain.</p>
+          </div>
+        </div>
+
+        <div class="chapter-meta-row">
+          <label class="reviewed-toggle"><input type="checkbox" data-progress-ch="3"> Mark Chapter 3 as reviewed</label>
+        </div>
+      </section>
+
+      <!-- ===================== CHAPTER 4 ===================== -->
+      <section class="chapter ch4" id="ch4">
+        <div class="chapter-head">
+          <div class="chapter-num">04</div>
+          <div>
+            <p class="chapter-eyebrow">From stimulus to experience</p>
+            <h2>Sensation &amp; Perception</h2>
+            <p class="chapter-blurb">How raw physical energy becomes a usable signal in the brain, and how the brain organizes those signals into a coherent, meaningful world.</p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <details class="acc" open>
+            <summary>4.1 — Sensation vs. perception, and the idea of a threshold</summary>
+            <div class="acc-body">
+              <p><strong>Sensation</strong> is the stimulation of sense organs; <strong>perception</strong> is the selection, organization, and interpretation of that sensory input. <strong>Psychophysics</strong> is the study of how physical stimuli get translated into psychological experience.</p>
+              <p>Fechner introduced the concept of a <strong>threshold</strong>. The <strong>absolute threshold</strong> is the stimulus intensity detected 50% of the time. The <strong>just noticeable difference (JND)</strong> is the smallest detectable difference between two stimuli. <strong>Weber's law</strong> states that the size of the JND is proportional to the size of the original stimulus.</p>
+              <p>Other key concepts: <strong>signal detection theory</strong> treats detection as sensory processes plus a decision process; <strong>subliminal perception</strong>; <strong>sensory adaptation</strong> — the decline in sensitivity to an unchanging stimulus over time.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>4.2 — Attention: the gatekeeper</summary>
+            <div class="acc-body">
+              <p><strong>Selective attention</strong> lets you choose which sensory inputs to focus on (the <strong>cocktail party effect</strong>). <strong>Inattentional blindness</strong> and <strong>change blindness</strong> show people are surprisingly poor at noticing plainly visible stimuli when attention is elsewhere.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>4.3 — Vision</summary>
+            <div class="acc-body">
+              <p>Light's <strong>amplitude</strong> = brightness, <strong>wavelength</strong> = hue, <strong>purity</strong> = saturation. Light path: <strong>cornea</strong> → <strong>pupil</strong> (sized by the <strong>iris</strong>) → <strong>lens</strong> → <strong>retina</strong> (<strong>rods</strong>: B&amp;W/low-light; <strong>cones</strong>: colour/daylight) → optic nerve, exiting at the <strong>optic disk</strong> (the blind spot) → optic chiasm → opposite hemisphere. Hubel &amp; Wiesel discovered <strong>feature detectors</strong> in the visual cortex (Nobel Prize, 1981).</p>
+              <p><strong>Trichromatic theory</strong> (three cone types) and <strong>opponent-process theory</strong> (red/green, blue/yellow, black/white pairs) are both correct — trichromatic coding at the cones, opponent processing further along the pathway.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>4.4 — Hearing</summary>
+            <div class="acc-body">
+              <p>Sound <strong>amplitude</strong> = loudness, <strong>frequency</strong> = pitch, <strong>purity</strong> = timbre. Path: outer ear (pinna) → middle ear (hammer, anvil, stirrup) → inner ear's <strong>cochlea</strong>, where hair cells on the <strong>basilar membrane</strong> are stimulated → auditory cortex. <strong>Place theory</strong> (location on membrane), <strong>frequency theory</strong> (rate of vibration), and the modern synthesis, <strong>travelling wave theory</strong>, together explain pitch perception.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>4.5 — Taste, smell, touch, and body senses</summary>
+            <div class="acc-body">
+              <p><strong>Smell is the one sense that bypasses the thalamus entirely</strong> — a frequently tested fact. Touch signals travel through the spinal cord, cross to the opposite hemisphere, and reach the somatosensory cortex (parietal lobe). <strong>Kinesthesis</strong> (joints/muscles) and the <strong>vestibular sense</strong> (semicircular canals) govern body position and balance.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>4.6 — Perceiving forms: bottom-up, top-down, and Gestalt</summary>
+            <div class="acc-body">
+              <p><strong>Bottom-up processing</strong> builds from raw sensory features; <strong>top-down processing</strong> uses expectations/knowledge. <strong>Gestalt</strong> principles: figure-ground, proximity, similarity, continuity, closure, simplicity — "the whole is more than the sum of its parts."</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>4.7 — Depth, constancy, and illusions</summary>
+            <div class="acc-body">
+              <p><strong>Binocular cues</strong> (retinal disparity, convergence) vs. <strong>monocular cues</strong> (motion parallax, pictorial cues). The <strong>visual cliff</strong> experiment found infants hesitate to crawl over an apparent drop. <strong>Perceptual constancies</strong> (size, shape, brightness) keep perception stable. Famous illusions: Müller-Lyer, Ponzo, Poggendorf, Ames room.</p>
+            </div>
+          </details>
+        </div>
+
+        <p class="section-label">Key terms — Chapter 4</p>
+        <div class="terms-grid">
+          <div class="term-card"><strong>Absolute threshold</strong><span>The stimulus intensity detected 50% of the time.</span></div>
+          <div class="term-card"><strong>Just noticeable difference (JND)</strong><span>The smallest detectable difference between two stimuli.</span></div>
+          <div class="term-card"><strong>Weber's law</strong><span>The JND is proportional to the size of the original stimulus.</span></div>
+          <div class="term-card"><strong>Signal detection theory</strong><span>Detection = sensory process + a decision process under uncertainty.</span></div>
+          <div class="term-card"><strong>Sensory adaptation</strong><span>Declining sensitivity to a constant, unchanging stimulus.</span></div>
+          <div class="term-card"><strong>Selective attention</strong><span>Focusing on some sensory input while filtering out the rest.</span></div>
+          <div class="term-card"><strong>Rods / Cones</strong><span>Retina receptors for low-light/B&amp;W vision vs. colour/daylight vision.</span></div>
+          <div class="term-card"><strong>Optic chiasm</strong><span>Point where visual input crosses to the opposite brain hemisphere.</span></div>
+          <div class="term-card"><strong>Trichromatic theory</strong><span>Colour vision via three receptor types (red, green, blue).</span></div>
+          <div class="term-card"><strong>Opponent-process theory</strong><span>Colour coded as three antagonistic pairs.</span></div>
+          <div class="term-card"><strong>Basilar membrane</strong><span>Structure in the cochlea lined with hair cells that detect sound.</span></div>
+          <div class="term-card"><strong>Gestalt principles</strong><span>Figure-ground, proximity, similarity, continuity, closure, simplicity.</span></div>
+          <div class="term-card"><strong>Bottom-up / Top-down processing</strong><span>Building perception from raw features vs. from expectations and knowledge.</span></div>
+          <div class="term-card"><strong>Perceptual constancy</strong><span>Perceiving an object as stable despite changing sensory input.</span></div>
+        </div>
+
+        <div class="quiz-block" data-chapter="4">
+          <div class="quiz-head"><h4>Quick check — Chapter 4</h4><span class="quiz-score" data-score-for="4">0/5</span></div>
+          <div class="quiz-q" data-answer="a">
+            <p class="q-text">1. The smallest detectable difference between two stimuli is the...</p>
+            <div class="q-opts">
+              <button data-opt="a">Just noticeable difference (JND)</button>
+              <button data-opt="b">Absolute threshold</button>
+              <button data-opt="c">Signal detection ratio</button>
+              <button data-opt="d">Sensory adaptation point</button>
+            </div>
+            <p class="q-explain">Correct answer: JND — the absolute threshold is about detecting a single stimulus at all, not telling two apart.</p>
+          </div>
+          <div class="quiz-q" data-answer="c">
+            <p class="q-text">2. Which sense uniquely bypasses the thalamus on its way to the cortex?</p>
+            <div class="q-opts">
+              <button data-opt="a">Vision</button>
+              <button data-opt="b">Hearing</button>
+              <button data-opt="c">Smell (olfaction)</button>
+              <button data-opt="d">Touch</button>
+            </div>
+            <p class="q-explain">Correct answer: Smell — olfactory signals go straight to the olfactory bulb, skipping the thalamus.</p>
+          </div>
+          <div class="quiz-q" data-answer="d">
+            <p class="q-text">3. Grouping nearby dots together into a perceived cluster illustrates the Gestalt principle of...</p>
+            <div class="q-opts">
+              <button data-opt="a">Closure</button>
+              <button data-opt="b">Figure-ground</button>
+              <button data-opt="c">Continuity</button>
+              <button data-opt="d">Proximity</button>
+            </div>
+            <p class="q-explain">Correct answer: Proximity — elements that are physically close together get perceptually grouped.</p>
+          </div>
+          <div class="quiz-q" data-answer="b">
+            <p class="q-text">4. Retinal disparity and convergence are examples of...</p>
+            <div class="q-opts">
+              <button data-opt="a">Monocular cues</button>
+              <button data-opt="b">Binocular cues</button>
+              <button data-opt="c">Perceptual constancies</button>
+              <button data-opt="d">Gestalt principles</button>
+            </div>
+            <p class="q-explain">Correct answer: Binocular cues — both require two eyes working together.</p>
+          </div>
+          <div class="quiz-q" data-answer="a">
+            <p class="q-text">5. The modern view of colour vision is that...</p>
+            <div class="q-opts">
+              <button data-opt="a">Both trichromatic and opponent-process theories are correct, at different stages</button>
+              <button data-opt="b">Trichromatic theory was disproven by Hering</button>
+              <button data-opt="c">Opponent-process theory only applies to black-and-white vision</button>
+              <button data-opt="d">Neither theory has any modern support</button>
+            </div>
+            <p class="q-explain">Correct answer: Both are correct at different stages — trichromatic coding at the cones, opponent processing further along the pathway.</p>
+          </div>
+        </div>
+
+        <div class="chapter-meta-row">
+          <label class="reviewed-toggle"><input type="checkbox" data-progress-ch="4"> Mark Chapter 4 as reviewed</label>
+        </div>
+      </section>
+
+      <!-- ===================== CHAPTER 5 ===================== -->
+      <section class="chapter ch5" id="ch5">
+        <div class="chapter-head">
+          <div class="chapter-num">05</div>
+          <div>
+            <p class="chapter-eyebrow">Sleep · dreams · altered states</p>
+            <h2>Consciousness</h2>
+            <p class="chapter-blurb">Why we sleep, what happens during dreams, the most-tested sleep disorders, and how hypnosis and drugs alter ordinary awareness.</p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <details class="acc" open>
+            <summary>5.1 — What consciousness is, and the biology of sleep</summary>
+            <div class="acc-body">
+              <p>Our <strong>circadian rhythm</strong> is regulated by the <strong>suprachiasmatic nucleus (SCN)</strong>. Falling asleep is triggered by rising <strong>melatonin</strong>. Most adults need 7–10 hours; chronic <strong>sleep debt</strong> is linked to weight gain, depression, and cardiovascular risk.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>5.2 — The stages of sleep</summary>
+            <div class="acc-body">
+              <p>NREM stages 1–4 ("quiet sleep") vs. REM ("active sleep" — paralyzed body, highly active brain, vivid dreaming). REM rebound follows REM deprivation; <strong>lucid dreaming</strong> is awareness that you're dreaming while still asleep.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>5.3 — Sleep disorders</summary>
+            <div class="acc-body">
+              <table class="dtable">
+                <tr><th>Disorder</th><th>Description</th></tr>
+                <tr><td><strong>Insomnia</strong></td><td>Difficulty falling/staying asleep; the most common disorder</td></tr>
+                <tr><td><strong>Narcolepsy</strong></td><td>Sudden sleep onset, sometimes with cataplexy; caused by low <strong>orexin</strong></td></tr>
+                <tr><td><strong>Sleep apnea</strong></td><td>Airway blockage causing repeated brief awakenings</td></tr>
+                <tr><td><strong>Night terrors</strong></td><td>Sudden screaming/confusion episodes, mostly in children</td></tr>
+              </table>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>5.4 — Why do we dream? Three theories</summary>
+            <div class="acc-body">
+              <p><strong>Freud's dream-protection theory</strong> (manifest vs. latent content), <strong>activation-synthesis theory</strong> (brain making sense of random REM signals), and <strong>neurocognitive theory</strong> (dreams as a cognitive achievement).</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>5.5 — Hypnosis &amp; drugs</summary>
+            <div class="acc-body">
+              <p>No biological "trance state" distinguishes hypnosis from ordinary wakefulness; ~15–20% of people are highly suggestible. Drug categories: <strong>depressants</strong> (alcohol), <strong>stimulants</strong> (caffeine, cocaine), <strong>opiates</strong> (heroin, morphine), <strong>psychedelics</strong> (LSD, marijuana). <strong>Tolerance</strong> and <strong>withdrawal</strong> mark dependence.</p>
+            </div>
+          </details>
+        </div>
+
+        <p class="section-label">Key terms — Chapter 5</p>
+        <div class="terms-grid">
+          <div class="term-card"><strong>Circadian rhythm</strong><span>A roughly 24-hour biological cycle regulating sleep, hormones, and temperature.</span></div>
+          <div class="term-card"><strong>Suprachiasmatic nucleus (SCN)</strong><span>The hypothalamus's "biological clock."</span></div>
+          <div class="term-card"><strong>Melatonin</strong><span>Hormone whose rise triggers the onset of sleep.</span></div>
+          <div class="term-card"><strong>REM sleep</strong><span>"Active" sleep stage with vivid dreaming and paralysis.</span></div>
+          <div class="term-card"><strong>NREM sleep</strong><span>"Quiet" sleep stages 1–4.</span></div>
+          <div class="term-card"><strong>Insomnia</strong><span>Difficulty falling or staying asleep; the most common sleep disorder.</span></div>
+          <div class="term-card"><strong>Narcolepsy</strong><span>Sudden, uncontrollable sleep onset caused by low orexin.</span></div>
+          <div class="term-card"><strong>Lucid dreaming</strong><span>Being aware that you're dreaming while the dream continues.</span></div>
+          <div class="term-card"><strong>Manifest / Latent content</strong><span>A dream's obvious plot vs. its hidden symbolic meaning.</span></div>
+          <div class="term-card"><strong>Activation-synthesis theory</strong><span>Dreams as the brain's attempt to interpret random REM signals.</span></div>
+          <div class="term-card"><strong>Hypnosis</strong><span>Techniques offering suggestions to alter perception, thought, and behaviour.</span></div>
+          <div class="term-card"><strong>Tolerance / Withdrawal</strong><span>Needing more of a drug for the same effect / symptoms when stopping it.</span></div>
+        </div>
+
+        <div class="quiz-block" data-chapter="5">
+          <div class="quiz-head"><h4>Quick check — Chapter 5</h4><span class="quiz-score" data-score-for="5">0/5</span></div>
+          <div class="quiz-q" data-answer="b">
+            <p class="q-text">1. Which brain structure functions as the body's "biological clock"?</p>
+            <div class="q-opts">
+              <button data-opt="a">The hippocampus</button>
+              <button data-opt="b">The suprachiasmatic nucleus (SCN)</button>
+              <button data-opt="c">The amygdala</button>
+              <button data-opt="d">The cerebellum</button>
+            </div>
+            <p class="q-explain">Correct answer: The SCN, located in the hypothalamus.</p>
+          </div>
+          <div class="quiz-q" data-answer="c">
+            <p class="q-text">2. Narcolepsy is primarily caused by a lack of...</p>
+            <div class="q-opts">
+              <button data-opt="a">Melatonin</button>
+              <button data-opt="b">Dopamine</button>
+              <button data-opt="c">Orexin</button>
+              <button data-opt="d">Serotonin</button>
+            </div>
+            <p class="q-explain">Correct answer: Orexin.</p>
+          </div>
+          <div class="quiz-q" data-answer="a">
+            <p class="q-text">3. According to Freud, the "obvious storyline" of a dream is its...</p>
+            <div class="q-opts">
+              <button data-opt="a">Manifest content</button>
+              <button data-opt="b">Latent content</button>
+              <button data-opt="c">Activation content</button>
+              <button data-opt="d">Synthesis content</button>
+            </div>
+            <p class="q-explain">Correct answer: Manifest content.</p>
+          </div>
+          <div class="quiz-q" data-answer="d">
+            <p class="q-text">4. Which of these is a myth about hypnosis, according to the research?</p>
+            <div class="q-opts">
+              <button data-opt="a">People remain aware of their surroundings</button>
+              <button data-opt="b">It is not biologically similar to sleep</button>
+              <button data-opt="c">Memory recall increases but isn't necessarily accurate</button>
+              <button data-opt="d">It produces a unique trance state unlike ordinary wakefulness</button>
+            </div>
+            <p class="q-explain">Correct answer: It produces a unique trance state — there's no measurable biological difference from ordinary wakefulness.</p>
+          </div>
+          <div class="quiz-q" data-answer="b">
+            <p class="q-text">5. Alcohol and barbiturates are classified as...</p>
+            <div class="q-opts">
+              <button data-opt="a">Stimulants</button>
+              <button data-opt="b">Depressants</button>
+              <button data-opt="c">Opiates</button>
+              <button data-opt="d">Psychedelics</button>
+            </div>
+            <p class="q-explain">Correct answer: Depressants.</p>
+          </div>
+        </div>
+
+        <div class="chapter-meta-row">
+          <label class="reviewed-toggle"><input type="checkbox" data-progress-ch="5"> Mark Chapter 5 as reviewed</label>
+        </div>
+      </section>
+
+      <!-- ===================== CHAPTER 6 ===================== -->
+      <section class="chapter ch6" id="ch6">
+        <div class="chapter-head">
+          <div class="chapter-num">06</div>
+          <div>
+            <p class="chapter-eyebrow">How experience changes behaviour</p>
+            <h2>Learning</h2>
+            <p class="chapter-blurb">Three big mechanisms of learning — classical conditioning, operant conditioning, and observational learning.</p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <details class="acc" open>
+            <summary>6.1 — Classical conditioning: Pavlov's discovery</summary>
+            <div class="acc-body">
+              <table class="dtable">
+                <tr><th>Term</th><th>Meaning</th></tr>
+                <tr><td><strong>UCS</strong></td><td>Naturally triggers a response (e.g., food)</td></tr>
+                <tr><td><strong>UCR</strong></td><td>Automatic, unlearned response to the UCS</td></tr>
+                <tr><td><strong>CS</strong></td><td>Neutral stimulus that, after pairing with the UCS, triggers a response alone (e.g., a tone)</td></tr>
+                <tr><td><strong>CR</strong></td><td>The learned response to the CS</td></tr>
+              </table>
+              <p>Watson's <strong>"Little Albert"</strong> study conditioned fear of a white rat via pairing with a loud noise.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>6.2 — Processes within classical conditioning</summary>
+            <div class="acc-body">
+              <p><strong>Acquisition</strong>, <strong>extinction</strong>, <strong>spontaneous recovery</strong>, <strong>stimulus generalization</strong>, <strong>discrimination</strong>. <strong>Conditioned taste aversion</strong> (Garcia's "Sauce Bearnaise syndrome") shows single-trial learning even with long delays — evolutionary <strong>preparedness</strong>.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>6.3 — Operant conditioning: learning from consequences</summary>
+            <div class="acc-body">
+              <p>Thorndike's <strong>law of effect</strong>; Skinner's <strong>principle of reinforcement</strong>, studied via the <strong>Skinner box</strong>. <strong>Shaping</strong> reinforces successive approximations. <strong>Primary</strong> vs. <strong>secondary reinforcers</strong>.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>6.4 — Schedules of reinforcement</summary>
+            <div class="acc-body">
+              <table class="dtable">
+                <tr><th>Schedule</th><th>Rule</th><th>Pattern</th></tr>
+                <tr><td><strong>Fixed ratio</strong></td><td>Reward after a set number of responses</td><td>Fast responding, brief pause after reward</td></tr>
+                <tr><td><strong>Variable ratio</strong></td><td>Reward after an unpredictable number</td><td>Fast, steady — slot machines; resists extinction</td></tr>
+                <tr><td><strong>Fixed interval</strong></td><td>Reward for first response after a set time</td><td>Scalloped pattern</td></tr>
+                <tr><td><strong>Variable interval</strong></td><td>Reward for first response after unpredictable time</td><td>Slow, steady responding</td></tr>
+              </table>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>6.5 — Reinforcement vs. punishment</summary>
+            <div class="acc-body">
+              <p><strong>Positive reinforcement</strong> (presents a reward) and <strong>negative reinforcement</strong> (removes an aversive stimulus) both increase behaviour. <strong>Punishment</strong> decreases behaviour but has well-documented problems and doesn't teach the correct behaviour.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>6.6 — Observational learning</summary>
+            <div class="acc-body">
+              <p>Bandura's <strong>Bobo doll experiment</strong> demonstrated <strong>observational learning</strong> and <strong>vicarious conditioning</strong>. Four processes: attention, retention, reproduction, motivation. <strong>Mirror neurons</strong> may provide a neural basis.</p>
+            </div>
+          </details>
+        </div>
+
+        <p class="section-label">Key terms — Chapter 6</p>
+        <div class="terms-grid">
+          <div class="term-card"><strong>Unconditioned stimulus (UCS)</strong><span>A stimulus that automatically triggers a response.</span></div>
+          <div class="term-card"><strong>Conditioned stimulus (CS)</strong><span>A once-neutral stimulus that triggers a response after pairing.</span></div>
+          <div class="term-card"><strong>Extinction</strong><span>The weakening of a learned response when reinforcement stops.</span></div>
+          <div class="term-card"><strong>Spontaneous recovery</strong><span>Reappearance of an extinguished response after a rest period.</span></div>
+          <div class="term-card"><strong>Law of effect</strong><span>Thorndike's principle: rewarded responses strengthen.</span></div>
+          <div class="term-card"><strong>Shaping</strong><span>Reinforcing successive approximations toward a target behaviour.</span></div>
+          <div class="term-card"><strong>Positive reinforcement</strong><span>Strengthening a response by presenting a reward.</span></div>
+          <div class="term-card"><strong>Negative reinforcement</strong><span>Strengthening a response by removing an aversive stimulus.</span></div>
+          <div class="term-card"><strong>Punishment</strong><span>A consequence that decreases the likelihood of a response.</span></div>
+          <div class="term-card"><strong>Schedules of reinforcement</strong><span>Rules governing when responses get reinforced.</span></div>
+          <div class="term-card"><strong>Observational learning</strong><span>Learning by watching others (Bandura).</span></div>
+          <div class="term-card"><strong>Mirror neurons</strong><span>Neurons firing both when acting and when observing the same action.</span></div>
+        </div>
+
+        <div class="quiz-block" data-chapter="6">
+          <div class="quiz-head"><h4>Quick check — Chapter 6</h4><span class="quiz-score" data-score-for="6">0/5</span></div>
+          <div class="quiz-q" data-answer="b">
+            <p class="q-text">1. A dog salivates at the sound of a tone after repeated tone+food pairings. The tone is now the...</p>
+            <div class="q-opts">
+              <button data-opt="a">UCS</button>
+              <button data-opt="b">CS</button>
+              <button data-opt="c">UCR</button>
+              <button data-opt="d">CR</button>
+            </div>
+            <p class="q-explain">Correct answer: CS.</p>
+          </div>
+          <div class="quiz-q" data-answer="d">
+            <p class="q-text">2. A teenager cleans their room to make an annoying reminder notification stop. This is an example of...</p>
+            <div class="q-opts">
+              <button data-opt="a">Positive reinforcement</button>
+              <button data-opt="b">Positive punishment</button>
+              <button data-opt="c">Negative punishment</button>
+              <button data-opt="d">Negative reinforcement</button>
+            </div>
+            <p class="q-explain">Correct answer: Negative reinforcement.</p>
+          </div>
+          <div class="quiz-q" data-answer="c">
+            <p class="q-text">3. Slot machines are reinforcing on which schedule?</p>
+            <div class="q-opts">
+              <button data-opt="a">Fixed ratio</button>
+              <button data-opt="b">Fixed interval</button>
+              <button data-opt="c">Variable ratio</button>
+              <button data-opt="d">Variable interval</button>
+            </div>
+            <p class="q-explain">Correct answer: Variable ratio.</p>
+          </div>
+          <div class="quiz-q" data-answer="a">
+            <p class="q-text">4. Bandura's Bobo doll study is the classic demonstration of...</p>
+            <div class="q-opts">
+              <button data-opt="a">Observational learning</button>
+              <button data-opt="b">Classical conditioning</button>
+              <button data-opt="c">Operant shaping</button>
+              <button data-opt="d">Habituation</button>
+            </div>
+            <p class="q-explain">Correct answer: Observational learning.</p>
+          </div>
+          <div class="quiz-q" data-answer="b">
+            <p class="q-text">5. Learning a strong taste aversion after just one episode of food poisoning illustrates...</p>
+            <div class="q-opts">
+              <button data-opt="a">Higher-order conditioning</button>
+              <button data-opt="b">Biological preparedness / conditioned taste aversion</button>
+              <button data-opt="c">The renewal effect</button>
+              <button data-opt="d">Shaping</button>
+            </div>
+            <p class="q-explain">Correct answer: Biological preparedness.</p>
+          </div>
+        </div>
+
+        <div class="chapter-meta-row">
+          <label class="reviewed-toggle"><input type="checkbox" data-progress-ch="6"> Mark Chapter 6 as reviewed</label>
+        </div>
+      </section>
+
+      <!-- ===================== CHAPTER 7 ===================== -->
+      <section class="chapter ch7" id="ch7">
+        <div class="chapter-head">
+          <div class="chapter-num">07</div>
+          <div>
+            <p class="chapter-eyebrow">Encoding · storage · retrieval</p>
+            <h2>Memory</h2>
+            <p class="chapter-blurb">How experiences become memories, why some stick and others fade, and what happens when memory goes wrong — from everyday forgetting to false memories.</p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <details class="acc" open>
+            <summary>7.1 — Three basic processes</summary>
+            <div class="acc-body">
+              <p>Memory researchers describe three core processes: <strong>encoding</strong> (forming a memory code — often through attention and rehearsal), <strong>storage</strong> (maintaining encoded information over time), and <strong>retrieval</strong> (recovering stored information). A failure at any one stage can look like "forgetting," even if the other two worked fine.</p>
+              <p><strong>Levels-of-processing theory</strong> (Craik &amp; Lockhart) argues that deeper, more meaningful processing (thinking about what a word <em>means</em>) produces better recall than shallow processing (just noticing how a word looks or sounds). <strong>Elaboration</strong> — linking new material to existing knowledge — and <strong>visual imagery</strong> both improve encoding, partly because they create more retrieval paths to the same information.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>7.2 — The three-stage (Atkinson–Shiffrin) model</summary>
+            <div class="acc-body">
+              <table class="dtable">
+                <tr><th>Stage</th><th>Capacity</th><th>Duration</th></tr>
+                <tr><td><strong>Sensory memory</strong></td><td>Large, but a raw, fleeting copy of sensory input</td><td>A fraction of a second to a few seconds</td></tr>
+                <tr><td><strong>Short-term memory (STM)</strong></td><td>Famously limited — about <strong>7±2</strong> items (Miller, 1956), though modern estimates often run closer to <strong>4±1</strong> "chunks"</td><td>About 20–30 seconds without rehearsal</td></tr>
+                <tr><td><strong>Long-term memory (LTM)</strong></td><td>Effectively unlimited</td><td>Relatively permanent</td></tr>
+              </table>
+              <p><strong>Chunking</strong> — grouping individual items into larger, familiar units (e.g., remembering a phone number as three chunks instead of ten digits) — lets STM hold more <em>information</em> even though the number of chunks stays small. <strong>Maintenance rehearsal</strong> (mindless repetition) mainly just maintains information in STM; <strong>elaborative rehearsal</strong> (linking it to meaning) is far more effective for getting it into LTM.</p>
+              <p>Many theorists now prefer the term <strong>working memory</strong> over "short-term memory" — Baddeley's model treats it as an active workspace with multiple components (a phonological loop for sound, a visuospatial sketchpad for images, and a central executive that coordinates them) rather than a single passive box.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>7.3 — Organization in long-term memory</summary>
+            <div class="acc-body">
+              <p>LTM is commonly split into <strong>declarative memory</strong> (facts and experiences you can consciously bring to mind and "declare") and <strong>nondeclarative / procedural memory</strong> (skills and habits — e.g., riding a bike — that operate without conscious recollection).</p>
+              <p>Declarative memory further splits into <strong>semantic memory</strong> (general knowledge about the world — facts, concepts, vocabulary) and <strong>episodic memory</strong> (memory for personally experienced events, tied to a particular time and place). A <strong>schema</strong> is an organized cluster of knowledge about a concept or event that helps us interpret and remember new related information — but schemas can also distort memory by filling gaps with "expected" details that weren't actually there.</p>
+              <p>Memory researchers also describe LTM as a vast <strong>semantic network</strong> of associated nodes — activating one concept (e.g., "nurse") makes closely related concepts (e.g., "doctor") easier to retrieve, a phenomenon called <strong>spreading activation</strong>, which is part of why <strong>priming</strong> effects occur.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>7.4 — Retrieval: cues, context, and the tip-of-the-tongue phenomenon</summary>
+            <div class="acc-body">
+              <p><strong>Retrieval cues</strong> — stimuli that help trigger recall of stored information — are central to remembering. The <strong>encoding specificity principle</strong> holds that retrieval is most effective when cues match the conditions under which information was originally encoded, which explains:</p>
+              <ul>
+                <li><strong>Context-dependent memory</strong> — recall is better when the physical environment at retrieval matches the environment at encoding.</li>
+                <li><strong>State-dependent memory</strong> — recall is better when one's internal physiological/emotional state matches at encoding and retrieval.</li>
+              </ul>
+              <p>The <strong>tip-of-the-tongue phenomenon</strong> — the frustrating sense that a word is "right there" but unretrievable — illustrates that forgetting is often a retrieval failure rather than a true loss of stored information; partial cues (the first letter, a similar-sounding word) often help.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>7.5 — Why we forget</summary>
+            <div class="acc-body">
+              <p>Hermann Ebbinghaus pioneered the study of forgetting using lists of nonsense syllables, producing the classic <strong>forgetting curve</strong> — forgetting is rapid at first, then levels off.</p>
+              <table class="dtable">
+                <tr><th>Theory</th><th>Idea</th></tr>
+                <tr><td><strong>Decay theory</strong></td><td>Memory traces fade with disuse over time</td></tr>
+                <tr><td><strong>Interference theory</strong></td><td>Other memories compete with and disrupt retrieval</td></tr>
+                <tr><td><strong>Retrieval failure</strong></td><td>Information is still stored but the right retrieval cue is missing</td></tr>
+              </table>
+              <p><strong>Proactive interference</strong> — older memories interfere with learning new information (e.g., an old password keeps popping into your head). <strong>Retroactive interference</strong> — newer memories interfere with recalling older information (e.g., a new phone number makes the old one harder to recall).</p>
+              <div class="callout hook">Pro-<em>active</em> interference reaches forward in time (old → blocks new). Retro-<em>active</em> interference reaches backward (new → blocks old).</div>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>7.6 — Memory distortion: reconstruction, not playback</summary>
+            <div class="acc-body">
+              <p>Memory isn't a video recording — it's a <strong>reconstructive</strong> process, rebuilt each time it's retrieved, which leaves it vulnerable to distortion. <strong>Elizabeth Loftus's</strong> research on <strong>eyewitness testimony</strong> showed that leading questions and suggestive language can alter what witnesses later report seeing, and that wholly <strong>false memories</strong> can be implanted through suggestion (the "lost in the mall" paradigm). <strong>Source-monitoring errors</strong> occur when people misattribute where a memory actually came from (e.g., confusing something they imagined with something that really happened).</p>
+              <p><strong>Flashbulb memories</strong> — vivid, detailed memories of the circumstances surrounding emotionally significant news events — feel exceptionally accurate and permanent, but research shows they are surprisingly prone to the same distortion and decay as ordinary memories; people are simply far more confident in them.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>7.7 — The biology of memory</summary>
+            <div class="acc-body">
+              <p>The <strong>hippocampus</strong> is critical for consolidating new declarative memories into long-term storage (though it isn't the final, permanent storage site itself). The case of patient <strong>H.M.</strong>, whose hippocampus was removed to treat severe epilepsy, became the most famous case study in memory research: H.M. could form new short-term memories and retained old long-term memories, but could not consolidate any new long-term declarative memories — yet he could still learn new motor skills, showing that declarative and procedural memory rely on different brain systems.</p>
+              <p><strong>Long-term potentiation (LTP)</strong> — a long-lasting increase in synaptic strength following repeated stimulation — is considered the leading candidate mechanism for how memories get physically stored at the level of neurons and synapses.</p>
+            </div>
+          </details>
+        </div>
+
+        <p class="section-label">Key terms — Chapter 7</p>
+        <div class="terms-grid">
+          <div class="term-card"><strong>Encoding / Storage / Retrieval</strong><span>The three basic processes of memory.</span></div>
+          <div class="term-card"><strong>Sensory memory</strong><span>A brief, raw copy of sensory input lasting a fraction of a second.</span></div>
+          <div class="term-card"><strong>Short-term / Working memory</strong><span>Limited-capacity, active memory lasting ~20-30 seconds without rehearsal.</span></div>
+          <div class="term-card"><strong>Chunking</strong><span>Grouping items into larger, familiar units to expand effective STM capacity.</span></div>
+          <div class="term-card"><strong>Long-term memory (LTM)</strong><span>Relatively permanent, essentially unlimited memory storage.</span></div>
+          <div class="term-card"><strong>Declarative / Procedural memory</strong><span>Consciously recalled facts/events vs. skills and habits.</span></div>
+          <div class="term-card"><strong>Semantic / Episodic memory</strong><span>General world knowledge vs. memory for personally experienced events.</span></div>
+          <div class="term-card"><strong>Schema</strong><span>An organized knowledge cluster that shapes how new information is interpreted and remembered.</span></div>
+          <div class="term-card"><strong>Encoding specificity principle</strong><span>Retrieval works best when cues match original encoding conditions.</span></div>
+          <div class="term-card"><strong>Proactive / Retroactive interference</strong><span>Old memories blocking new ones vs. new memories blocking old ones.</span></div>
+          <div class="term-card"><strong>Reconstructive memory</strong><span>Memory is rebuilt at retrieval, not played back like a recording.</span></div>
+          <div class="term-card"><strong>Flashbulb memory</strong><span>A vivid, high-confidence memory of an emotionally significant event — not necessarily more accurate.</span></div>
+          <div class="term-card"><strong>Hippocampus</strong><span>Brain structure critical for consolidating new declarative memories.</span></div>
+          <div class="term-card"><strong>Long-term potentiation (LTP)</strong><span>A lasting increase in synaptic strength; the leading candidate mechanism for memory storage.</span></div>
+        </div>
+
+        <div class="quiz-block" data-chapter="7">
+          <div class="quiz-head"><h4>Quick check — Chapter 7</h4><span class="quiz-score" data-score-for="7">0/5</span></div>
+
+          <div class="quiz-q" data-answer="c">
+            <p class="q-text">1. Repeating a phone number over and over just to keep it in mind is an example of...</p>
+            <div class="q-opts">
+              <button data-opt="a">Elaborative rehearsal</button>
+              <button data-opt="b">Chunking</button>
+              <button data-opt="c">Maintenance rehearsal</button>
+              <button data-opt="d">Source monitoring</button>
+            </div>
+            <p class="q-explain">Correct answer: Maintenance rehearsal — mindless repetition that maintains STM but does little for long-term storage.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="b">
+            <p class="q-text">2. Patient H.M. could learn new motor skills but couldn't form new long-term declarative memories after losing his...</p>
+            <div class="q-opts">
+              <button data-opt="a">Amygdala</button>
+              <button data-opt="b">Hippocampus</button>
+              <button data-opt="c">Cerebellum</button>
+              <button data-opt="d">Occipital lobe</button>
+            </div>
+            <p class="q-explain">Correct answer: Hippocampus — critical for consolidating new declarative memories.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="d">
+            <p class="q-text">3. Studying for an old exam makes it harder to recall material you studied more recently for a new exam. This is...</p>
+            <div class="q-opts">
+              <button data-opt="a">Retroactive interference</button>
+              <button data-opt="b">The encoding specificity principle</button>
+              <button data-opt="c">A flashbulb memory</button>
+              <button data-opt="d">Proactive interference</button>
+            </div>
+            <p class="q-explain">Correct answer: Proactive interference — older learning reaches forward to block newer learning.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="a">
+            <p class="q-text">4. Elizabeth Loftus's eyewitness research mainly demonstrated that...</p>
+            <div class="q-opts">
+              <button data-opt="a">Leading questions can distort or implant memories</button>
+              <button data-opt="b">Memory is stored like an unchangeable video recording</button>
+              <button data-opt="c">Flashbulb memories are always accurate</button>
+              <button data-opt="d">The hippocampus has no role in memory</button>
+            </div>
+            <p class="q-explain">Correct answer: Leading questions can distort or implant memories — a cornerstone finding for reconstructive memory.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="b">
+            <p class="q-text">5. Recalling information better when you're in the same room where you studied it illustrates...</p>
+            <div class="q-opts">
+              <button data-opt="a">State-dependent memory</button>
+              <button data-opt="b">Context-dependent memory</button>
+              <button data-opt="c">Proactive interference</button>
+              <button data-opt="d">Chunking</button>
+            </div>
+            <p class="q-explain">Correct answer: Context-dependent memory — matching the physical environment at encoding and retrieval.</p>
+          </div>
+        </div>
+
+        <div class="chapter-meta-row">
+          <label class="reviewed-toggle"><input type="checkbox" data-progress-ch="7"> Mark Chapter 7 as reviewed</label>
+        </div>
+      </section>
+
+      <!-- ===================== CHAPTER 8 ===================== -->
+      <section class="chapter ch8" id="ch8">
+        <div class="chapter-head">
+          <div class="chapter-num">08</div>
+          <div>
+            <p class="chapter-eyebrow">Words, problems, and decisions</p>
+            <h2>Language &amp; Thought</h2>
+            <p class="chapter-blurb">The building blocks of language, how children acquire it at astonishing speed, and the cognitive shortcuts and biases that shape how we reason, decide, and solve problems.</p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <details class="acc" open>
+            <summary>8.1 — The structure of language</summary>
+            <div class="acc-body">
+              <p><strong>Language</strong> is a symbolic system of communication using sounds and gestures combined according to rules of grammar, used to convey an essentially unlimited variety of meanings. Linguists break it into nested building blocks:</p>
+              <table class="dtable">
+                <tr><th>Unit</th><th>Definition</th></tr>
+                <tr><td><strong>Phonemes</strong></td><td>The smallest units of sound in a language (e.g., the "b" sound in "bat")</td></tr>
+                <tr><td><strong>Morphemes</strong></td><td>The smallest units of meaning (e.g., "un-", "-ing", or "dog")</td></tr>
+                <tr><td><strong>Syntax</strong></td><td>Rules for combining words into acceptable, meaningful sentences</td></tr>
+                <tr><td><strong>Semantics</strong></td><td>The meaning of words and sentences</td></tr>
+              </table>
+              <div class="callout hook">Phonemes are about <em>sound</em>; morphemes are about <em>meaning</em>. "Cats" has four phonemes (/k/ /æ/ /t/ /s/) but two morphemes ("cat" + plural "-s").</div>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>8.2 — Language development</summary>
+            <div class="acc-body">
+              <p>Language development follows a strikingly consistent sequence across cultures: <strong>cooing</strong> (~2 months) → <strong>babbling</strong> (~4-6 months, including sounds not in the home language) → first recognizable words (~10-13 months) → the <strong>vocabulary spurt</strong> → <strong>telegraphic speech</strong> (short, grammar-light combinations like "want cookie," around age 2) → increasingly complex grammar.</p>
+              <p><strong>Overregularization</strong> — applying a grammatical rule too broadly (saying "goed" instead of "went," or "foots" instead of "feet") — is actually a sign of grammatical progress, since the child has correctly learned a general rule and is (over)applying it.</p>
+              <p><strong>B.F. Skinner</strong> argued language is learned through reinforcement and imitation, like any other behaviour. <strong>Noam Chomsky</strong> countered that the speed, universality, and creativity of language acquisition (children produce novel sentences they've never heard) implies an innate <strong>language acquisition device</strong> and a built-in <strong>universal grammar</strong> shared across human languages. Most modern theorists favour an <strong>interactionist</strong> view: biological readiness <em>and</em> environmental input both matter.</p>
+              <p>The <strong>critical/sensitive period hypothesis</strong> holds that language is learned far more easily in early childhood than later — supported by cases of severely deprived children and by the typically greater difficulty adults face learning a new language to native-like fluency.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>8.3 — Language and thought: does language shape how we think?</summary>
+            <div class="acc-body">
+              <p>The <strong>linguistic relativity hypothesis</strong> (Whorf) proposed that the language you speak fundamentally shapes — even constrains — the way you think and perceive the world. The strong version of this idea has largely been rejected, but a more modest version has real support: language can <em>influence</em> habitual patterns of thought and attention (e.g., languages with more colour terms can make speakers faster at distinguishing those colours) without rigidly determining what thoughts are even possible.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>8.4 — Problem solving</summary>
+            <div class="acc-body">
+              <p>Common barriers to effective problem solving include <strong>functional fixedness</strong> (being unable to see a new use for an object beyond its familiar one — the classic demonstration uses a box of tacks) and <strong>mental sets</strong> (the tendency to keep using a problem-solving strategy that worked before, even when it's no longer the best approach).</p>
+              <table class="dtable">
+                <tr><th>Strategy</th><th>Description</th></tr>
+                <tr><td><strong>Trial and error</strong></td><td>Trying solutions somewhat randomly until one works</td></tr>
+                <tr><td><strong>Algorithm</strong></td><td>A methodical, step-by-step procedure guaranteed to produce a correct solution eventually</td></tr>
+                <tr><td><strong>Heuristic</strong></td><td>A mental shortcut/rule of thumb that's usually fast and works fairly well, but isn't guaranteed</td></tr>
+                <tr><td><strong>Means-ends analysis</strong></td><td>Breaking a problem into a series of sub-goals that close the gap between the current state and the goal</td></tr>
+              </table>
+              <p>An <strong>insight</strong> is a sudden, often unconscious reorganization of a problem that produces a flash of understanding — qualitatively different from gradual, step-by-step problem solving.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>8.5 — Decision making: heuristics and biases</summary>
+            <div class="acc-body">
+              <p>Kahneman and Tversky's research showed that everyday decision-making relies heavily on mental shortcuts that are usually efficient but can produce systematic errors:</p>
+              <ul>
+                <li><strong>Availability heuristic</strong> — judging the likelihood of an event by how easily examples come to mind (people often overestimate dramatic but rare risks, like plane crashes, because they're memorable).</li>
+                <li><strong>Representativeness heuristic</strong> — judging the likelihood that something belongs to a category based on how similar/"typical" it seems, while ignoring statistical base rates.</li>
+                <li><strong>Anchoring effect</strong> — relying too heavily on the first piece of information encountered (the "anchor") when making subsequent judgments.</li>
+                <li><strong>Framing effects</strong> — decisions can be swayed by how a choice is worded, even when the underlying options are logically identical (e.g., "90% survival rate" sounds better than "10% mortality rate," though they describe the same outcome).</li>
+                <li><strong>Confirmation bias</strong> — the tendency to seek out and favour information that confirms our existing beliefs while discounting evidence that contradicts them.</li>
+                <li><strong>Overconfidence</strong> — the tendency to be more confident in our judgments and predictions than the evidence actually warrants.</li>
+              </ul>
+              <div class="callout exam">Distinguish availability (what comes to <em>mind</em> easily) from representativeness (what seems <em>typical</em> of a category) — both are heuristics, but they work through different mental shortcuts and the exam will test the difference directly.</div>
+            </div>
+          </details>
+        </div>
+
+        <p class="section-label">Key terms — Chapter 8</p>
+        <div class="terms-grid">
+          <div class="term-card"><strong>Phoneme</strong><span>The smallest unit of sound in a language.</span></div>
+          <div class="term-card"><strong>Morpheme</strong><span>The smallest unit of meaning in a language.</span></div>
+          <div class="term-card"><strong>Syntax</strong><span>Rules for combining words into meaningful sentences.</span></div>
+          <div class="term-card"><strong>Telegraphic speech</strong><span>Short, grammar-light early speech (e.g., "want cookie").</span></div>
+          <div class="term-card"><strong>Overregularization</strong><span>Over-applying a grammatical rule (e.g., "goed"), a sign of grammatical learning.</span></div>
+          <div class="term-card"><strong>Universal grammar</strong><span>Chomsky's proposed innate grammatical structure shared across human languages.</span></div>
+          <div class="term-card"><strong>Linguistic relativity hypothesis</strong><span>Whorf's idea that language shapes thought and perception.</span></div>
+          <div class="term-card"><strong>Functional fixedness</strong><span>Inability to see a new use for a familiar object.</span></div>
+          <div class="term-card"><strong>Mental set</strong><span>Persisting with a strategy that worked before, even when ineffective now.</span></div>
+          <div class="term-card"><strong>Algorithm</strong><span>A step-by-step procedure guaranteed to eventually solve a problem.</span></div>
+          <div class="term-card"><strong>Heuristic</strong><span>A mental shortcut that's usually efficient but not guaranteed to be correct.</span></div>
+          <div class="term-card"><strong>Availability heuristic</strong><span>Judging likelihood by how easily examples come to mind.</span></div>
+          <div class="term-card"><strong>Representativeness heuristic</strong><span>Judging category membership by typicality, ignoring base rates.</span></div>
+          <div class="term-card"><strong>Anchoring effect</strong><span>Over-relying on the first piece of information encountered.</span></div>
+          <div class="term-card"><strong>Framing effect</strong><span>Decisions swayed by how logically identical options are worded.</span></div>
+          <div class="term-card"><strong>Confirmation bias</strong><span>Favouring information that confirms existing beliefs.</span></div>
+        </div>
+
+        <div class="quiz-block" data-chapter="8">
+          <div class="quiz-head"><h4>Quick check — Chapter 8</h4><span class="quiz-score" data-score-for="8">0/5</span></div>
+
+          <div class="quiz-q" data-answer="a">
+            <p class="q-text">1. The smallest unit of sound in a language is called a...</p>
+            <div class="q-opts">
+              <button data-opt="a">Phoneme</button>
+              <button data-opt="b">Morpheme</button>
+              <button data-opt="c">Syntax unit</button>
+              <button data-opt="d">Semantic unit</button>
+            </div>
+            <p class="q-explain">Correct answer: Phoneme — morphemes are the smallest units of meaning, not sound.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="c">
+            <p class="q-text">2. A child says "I goed to the park." This overregularization error is best seen as...</p>
+            <div class="q-opts">
+              <button data-opt="a">A sign of delayed language development</button>
+              <button data-opt="b">Evidence for Skinner's reinforcement-only theory</button>
+              <button data-opt="c">A sign the child has learned a grammatical rule and is over-applying it</button>
+              <button data-opt="d">Random, meaningless babbling</button>
+            </div>
+            <p class="q-explain">Correct answer: A sign of grammatical progress — the child has correctly internalized the past-tense rule, just applied it too broadly.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="b">
+            <p class="q-text">3. Trying to use a coin as a screwdriver only after failing to recognize it could work that way illustrates...</p>
+            <div class="q-opts">
+              <button data-opt="a">The availability heuristic</button>
+              <button data-opt="b">Functional fixedness</button>
+              <button data-opt="c">The anchoring effect</button>
+              <button data-opt="d">Linguistic relativity</button>
+            </div>
+            <p class="q-explain">Correct answer: Functional fixedness — fixating on an object's usual function blocks seeing alternative uses.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="d">
+            <p class="q-text">4. Overestimating the risk of shark attacks because news coverage makes them easy to picture illustrates the...</p>
+            <div class="q-opts">
+              <button data-opt="a">Representativeness heuristic</button>
+              <button data-opt="b">Anchoring effect</button>
+              <button data-opt="c">Framing effect</button>
+              <button data-opt="d">Availability heuristic</button>
+            </div>
+            <p class="q-explain">Correct answer: Availability heuristic — judging risk by how easily examples come to mind, not actual statistical likelihood.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="a">
+            <p class="q-text">5. A step-by-step procedure that is guaranteed to eventually produce a correct solution is called a/an...</p>
+            <div class="q-opts">
+              <button data-opt="a">Algorithm</button>
+              <button data-opt="b">Heuristic</button>
+              <button data-opt="c">Mental set</button>
+              <button data-opt="d">Insight</button>
+            </div>
+            <p class="q-explain">Correct answer: Algorithm — heuristics are faster but not guaranteed to work.</p>
+          </div>
+        </div>
+
+        <div class="chapter-meta-row">
+          <label class="reviewed-toggle"><input type="checkbox" data-progress-ch="8"> Mark Chapter 8 as reviewed</label>
+        </div>
+      </section>
+
+      <!-- ===================== CHAPTER 9 ===================== -->
+      <section class="chapter ch9" id="ch9">
+        <div class="chapter-head">
+          <div class="chapter-num">09</div>
+          <div>
+            <p class="chapter-eyebrow">Measuring the mind</p>
+            <h2>Intelligence &amp; Psychological Testing</h2>
+            <p class="chapter-blurb">What makes a psychological test "good," the history and controversies of IQ testing, and the long-running nature/nurture debate over where intelligence comes from.</p>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <details class="acc" open>
+            <summary>9.1 — What makes a good psychological test</summary>
+            <div class="acc-body">
+              <p>A <strong>psychological test</strong> is a standardized measure of a sample of behaviour. Three properties determine whether a test is any good:</p>
+              <table class="dtable">
+                <tr><th>Property</th><th>Meaning</th></tr>
+                <tr><td><strong>Standardization</strong></td><td>Uniform procedures for administration and scoring, plus established norms for comparing an individual's score to others</td></tr>
+                <tr><td><strong>Reliability</strong></td><td>Consistency of measurement — would you get a similar score if retested? (test-retest reliability, split-half reliability)</td></tr>
+                <tr><td><strong>Validity</strong></td><td>Does the test actually measure what it claims to measure? (e.g., <strong>content validity</strong>, <strong>criterion-related validity</strong>)</td></tr>
+              </table>
+              <div class="callout mix">A test can be highly <em>reliable</em> (consistent) without being <em>valid</em> (measuring the right thing) — a bathroom scale that's always 10 lbs off is perfectly reliable but not valid. Validity requires reliability, but reliability doesn't guarantee validity.</div>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>9.2 — A brief history of intelligence testing</summary>
+            <div class="acc-body">
+              <p><strong>Alfred Binet</strong> (early 1900s, France) created the first widely used intelligence test, commissioned by the French government to identify schoolchildren who needed extra academic help. Binet introduced the concept of <strong>mental age</strong> — the age level at which a child is performing intellectually, regardless of their actual chronological age.</p>
+              <p><strong>Lewis Terman</strong> (Stanford University) revised and adapted Binet's test for American use, producing the <strong>Stanford-Binet Intelligence Scale</strong> and popularizing the term <strong>IQ (intelligence quotient)</strong> — originally calculated as (mental age ÷ chronological age) × 100.</p>
+              <p><strong>David Wechsler</strong> developed competing tests (the <strong>WAIS</strong> for adults, the <strong>WISC</strong> for children) that introduced separate subscores for verbal and performance (nonverbal) abilities, and shifted IQ scoring away from the mental-age formula toward comparing a person's score to the scores of others their same age — a "deviation IQ."</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>9.3 — The normal curve and the meaning of an IQ score</summary>
+            <div class="acc-body">
+              <p>IQ scores are constructed to form a <strong>normal distribution</strong> with a mean of 100 and a standard deviation of about 15. Using the same logic introduced in Chapter 2: roughly 68% of people score between 85 and 115 (within ±1 SD), and about 95% score between 70 and 130 (within ±2 SD).</p>
+              <p>Diagnoses of <strong>intellectual disability</strong> generally require an IQ score well below average (historically, below ~70) <em>combined with</em> significant deficits in adaptive functioning — IQ alone is never sufficient for the diagnosis. At the other end, exceptionally high IQ scores are associated with <strong>giftedness</strong>, though giftedness is increasingly understood as involving more than a single test score (creativity, motivation, and domain-specific talent all matter).</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>9.4 — What is intelligence? Competing theories</summary>
+            <div class="acc-body">
+              <table class="dtable">
+                <tr><th>Theorist</th><th>Core idea</th></tr>
+                <tr><td><strong>Spearman</strong></td><td><strong>"g" (general intelligence)</strong> — a single underlying factor contributing to performance across many different cognitive tasks</td></tr>
+                <tr><td><strong>Thurstone</strong></td><td>Intelligence is better described by several distinct <strong>primary mental abilities</strong> rather than one general factor</td></tr>
+                <tr><td><strong>Cattell &amp; Horn</strong></td><td><strong>Fluid intelligence</strong> (novel, abstract reasoning ability, which tends to decline somewhat with age) vs. <strong>crystallized intelligence</strong> (accumulated knowledge and verbal skill, which tends to hold steady or even increase with age)</td></tr>
+                <tr><td><strong>Gardner</strong></td><td><strong>Multiple intelligences</strong> — distinct, relatively independent types (e.g., linguistic, logical-mathematical, spatial, musical, bodily-kinesthetic, interpersonal, intrapersonal)</td></tr>
+                <tr><td><strong>Sternberg</strong></td><td><strong>Triarchic theory</strong> — analytical, creative, and practical intelligence, each useful in different contexts</td></tr>
+              </table>
+              <p><strong>Emotional intelligence</strong> (Salovey, Mayer, and popularized by Goleman) refers to the ability to perceive, understand, manage, and use emotions effectively — a related but distinct construct from traditional cognitive IQ.</p>
+            </div>
+          </details>
+
+          <details class="acc">
+            <summary>9.5 — Nature, nurture, and group differences</summary>
+            <div class="acc-body">
+              <p>Twin and adoption studies (Chapter 3's methods, applied here) suggest intelligence has a substantial <strong>heritability</strong> — but heritability is a population-level statistic describing how much variation <em>within a given environment</em> is attributable to genes; it says nothing about differences <em>between</em> groups, and it doesn't mean an individual's intelligence is fixed or unchangeable.</p>
+              <p>Environmental factors with well-documented effects on measured intelligence include nutrition, education quality and quantity, family environment, and poverty/stress exposure. The <strong>Flynn effect</strong> — the steady rise in average IQ scores across generations worldwide over the 20th century — is hard to explain through genetic change (far too fast) and instead points to environmental factors like improved nutrition, more schooling, and greater familiarity with abstract test-taking.</p>
+              <p><strong>Stereotype threat</strong> — the extra cognitive burden created when people are aware of a negative stereotype about their group's abilities — has been shown experimentally to depress test performance for members of stereotyped groups, independent of any actual ability difference, and is a major part of the explanation for some persistent group score gaps. Cultural bias in test content (vocabulary, examples, and assumptions tied to a particular cultural background) is another well-documented concern, especially for tests originally normed on narrow, WEIRD samples (recall Chapter 2).</p>
+            </div>
+          </details>
+        </div>
+
+        <p class="section-label">Key terms — Chapter 9</p>
+        <div class="terms-grid">
+          <div class="term-card"><strong>Standardization</strong><span>Uniform test procedures plus established comparison norms.</span></div>
+          <div class="term-card"><strong>Reliability</strong><span>Consistency of a test's measurements over repeated administration.</span></div>
+          <div class="term-card"><strong>Validity</strong><span>Whether a test actually measures what it claims to measure.</span></div>
+          <div class="term-card"><strong>Mental age</strong><span>Binet's concept of the age level at which a child is intellectually performing.</span></div>
+          <div class="term-card"><strong>IQ (intelligence quotient)</strong><span>A standardized score comparing performance to same-age peers.</span></div>
+          <div class="term-card"><strong>Normal distribution (IQ)</strong><span>IQ scores: mean 100, standard deviation ≈ 15.</span></div>
+          <div class="term-card"><strong>"g" (general intelligence)</strong><span>Spearman's single underlying factor behind performance on diverse cognitive tasks.</span></div>
+          <div class="term-card"><strong>Fluid / Crystallized intelligence</strong><span>Novel abstract reasoning vs. accumulated knowledge and verbal skill.</span></div>
+          <div class="term-card"><strong>Multiple intelligences</strong><span>Gardner's theory of distinct, relatively independent types of intelligence.</span></div>
+          <div class="term-card"><strong>Triarchic theory</strong><span>Sternberg's analytical, creative, and practical intelligence.</span></div>
+          <div class="term-card"><strong>Heritability</strong><span>A population statistic for how much trait variation within an environment is genetic.</span></div>
+          <div class="term-card"><strong>Flynn effect</strong><span>The generational rise in average IQ scores, attributed to environmental change.</span></div>
+          <div class="term-card"><strong>Stereotype threat</strong><span>Performance-depressing burden from awareness of a negative group stereotype.</span></div>
+          <div class="term-card"><strong>Emotional intelligence</strong><span>The ability to perceive, understand, and manage emotions effectively.</span></div>
+        </div>
+
+        <div class="quiz-block" data-chapter="9">
+          <div class="quiz-head"><h4>Quick check — Chapter 9</h4><span class="quiz-score" data-score-for="9">0/5</span></div>
+
+          <div class="quiz-q" data-answer="b">
+            <p class="q-text">1. A bathroom scale always reads 10 lbs heavier than your true weight. It is...</p>
+            <div class="q-opts">
+              <button data-opt="a">Reliable but not standardized</button>
+              <button data-opt="b">Reliable but not valid</button>
+              <button data-opt="c">Valid but not reliable</button>
+              <button data-opt="d">Neither reliable nor valid</button>
+            </div>
+            <p class="q-explain">Correct answer: Reliable but not valid — it's consistent, but it isn't measuring true weight accurately.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="a">
+            <p class="q-text">2. The concept of "mental age" was introduced by...</p>
+            <div class="q-opts">
+              <button data-opt="a">Alfred Binet</button>
+              <button data-opt="b">David Wechsler</button>
+              <button data-opt="c">Lewis Terman</button>
+              <button data-opt="d">Charles Spearman</button>
+            </div>
+            <p class="q-explain">Correct answer: Alfred Binet — Terman later adapted Binet's test for American use as the Stanford-Binet.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="d">
+            <p class="q-text">3. Roughly what percentage of people score between 85 and 115 on a standard IQ test?</p>
+            <div class="q-opts">
+              <button data-opt="a">99.7%</button>
+              <button data-opt="b">50%</button>
+              <button data-opt="c">95%</button>
+              <button data-opt="d">68%</button>
+            </div>
+            <p class="q-explain">Correct answer: 68% — that's the range within ±1 standard deviation (15 points) of the mean of 100.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="c">
+            <p class="q-text">4. The steady generational rise in average IQ scores across the 20th century is called the...</p>
+            <div class="q-opts">
+              <button data-opt="a">Stereotype threat effect</button>
+              <button data-opt="b">Heritability effect</button>
+              <button data-opt="c">Flynn effect</button>
+              <button data-opt="d">g-factor effect</button>
+            </div>
+            <p class="q-explain">Correct answer: Flynn effect — attributed to environmental factors like nutrition and schooling, not genetic change.</p>
+          </div>
+
+          <div class="quiz-q" data-answer="a">
+            <p class="q-text">5. An older adult's vocabulary and accumulated general knowledge stay strong even as novel abstract reasoning slows slightly. This pattern illustrates...</p>
+            <div class="q-opts">
+              <button data-opt="a">Crystallized vs. fluid intelligence</button>
+              <button data-opt="b">Gardner's multiple intelligences</button>
+              <button data-opt="c">Stereotype threat</button>
+              <button data-opt="d">The Flynn effect</button>
+            </div>
+            <p class="q-explain">Correct answer: Crystallized intelligence (knowledge/verbal skill) holds steady while fluid intelligence (novel reasoning) tends to decline somewhat with age.</p>
+          </div>
+        </div>
+
+        <div class="chapter-meta-row">
+          <label class="reviewed-toggle"><input type="checkbox" data-progress-ch="9"> Mark Chapter 9 as reviewed</label>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================== FLASHCARDS ===================== -->
+    <section class="flash-section wrap" id="flashcards">
+      <p class="section-label">Spaced practice</p>
+      <h2>Flashcard deck</h2>
+      <p class="chapter-blurb">All 9 chapters, one shuffled deck. Click a card to flip it, then sort it into "Know it" or "Review again" — cards you mark for review come back around before the deck ends.</p>
+
+      <div class="flash-controls" id="flashFilters">
+        <button class="chip is-active" data-filter="all">All chapters</button>
+        <button class="chip" data-filter="1">Ch 1</button>
+        <button class="chip" data-filter="2">Ch 2</button>
+        <button class="chip" data-filter="3">Ch 3</button>
+        <button class="chip" data-filter="4">Ch 4</button>
+        <button class="chip" data-filter="5">Ch 5</button>
+        <button class="chip" data-filter="6">Ch 6</button>
+        <button class="chip" data-filter="7">Ch 7</button>
+        <button class="chip" data-filter="8">Ch 8</button>
+        <button class="chip" data-filter="9">Ch 9</button>
+      </div>
+
+      <div class="flash-stage">
+        <div class="flash-card" id="flashCard">
+          <div class="flash-inner">
+            <div class="flash-face front">
+              <span class="fc-tag" id="fcTagFront">Chapter 1</span>
+              <div class="fc-term" id="fcTerm">Term</div>
+              <span class="fc-hint">click to flip</span>
+            </div>
+            <div class="flash-face back">
+              <span class="fc-tag" id="fcTagBack">Chapter 1</span>
+              <div class="fc-def" id="fcDef">Definition</div>
+              <span class="fc-hint">click to flip back</span>
+            </div>
+          </div>
+        </div>
+        <div class="flash-progress" id="flashProgress">Card 1 of 1</div>
+        <div class="flash-nav">
+          <button id="flashReview" class="review">↺ Review again</button>
+          <button id="flashPrev">← Back</button>
+          <button id="flashKnow" class="know primary">Know it ✓</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EXAM DAY STRATEGY ===================== -->
+    <section class="examday" id="examday">
+      <div class="wrap">
+        <p class="section-label">The final stretch</p>
+        <h2>Exam-day strategy</h2>
+        <p class="chapter-blurb">A short checklist for the days before the exam and the moment you sit down with the paper in front of you.</p>
+
+        <div class="strategy-grid">
+          <div class="strategy-card">
+            <h4>Sleep over cramming</h4>
+            <p>Chapter 5 isn't just exam content — it's exam advice. Memory consolidation happens during sleep, and sleep debt measurably hurts recall. A full night's sleep before the exam beats an extra hour of review at 2am.</p>
+          </div>
+          <div class="strategy-card">
+            <h4>Distributed practice</h4>
+            <p>Per the encoding/retrieval logic in Chapter 7, short review sessions spread over several days beat one long cram session — each retrieval attempt strengthens the memory more than passive re-reading does.</p>
+          </div>
+          <div class="strategy-card">
+            <h4>Read every option first</h4>
+            <p>For multiple choice, read all options before choosing — exams often include a "close but wrong" distractor designed to catch the representativeness heuristic in action (the option that just <em>sounds</em> right).</p>
+          </div>
+          <div class="strategy-card">
+            <h4>Answer easy questions first</h4>
+            <p>Building early momentum and avoiding time pressure on questions you already know reduces the kind of cognitive load that hurts working memory and retrieval under stress.</p>
+          </div>
+        </div>
+
+        <p class="section-label" style="margin-top:36px;">Commonly confused pairs, all in one place</p>
+        <table class="dtable confuse-table">
+          <tr><th>Term A</th><th>Term B</th><th>The distinction</th></tr>
+          <tr><td>Structuralism</td><td>Functionalism</td><td>Elements of mind (introspection) vs. purpose of mind</td></tr>
+          <tr><td>Independent variable</td><td>Dependent variable</td><td>Manipulated vs. measured</td></tr>
+          <tr><td>Afferent</td><td>Efferent</td><td>Toward the CNS (sensory) vs. away from it (motor)</td></tr>
+          <tr><td>Broca's area</td><td>Wernicke's area</td><td>Speech production vs. language comprehension</td></tr>
+          <tr><td>Trichromatic theory</td><td>Opponent-process theory</td><td>Three cone types vs. three antagonistic colour pairs — both correct, different stages</td></tr>
+          <tr><td>REM sleep</td><td>NREM sleep</td><td>Active brain/paralyzed body, vivid dreams vs. quiet, slow-wave sleep</td></tr>
+          <tr><td>Positive reinforcement</td><td>Negative reinforcement</td><td>Add a reward vs. remove an aversive stimulus — both increase behaviour</td></tr>
+          <tr><td>Proactive interference</td><td>Retroactive interference</td><td>Old memories block new ones vs. new memories block old ones</td></tr>
+          <tr><td>Availability heuristic</td><td>Representativeness heuristic</td><td>What comes to mind easily vs. what seems statistically "typical"</td></tr>
+          <tr><td>Fluid intelligence</td><td>Crystallized intelligence</td><td>Novel abstract reasoning vs. accumulated knowledge/verbal skill</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <p>The Study Atlas · PSYC 1001 · Built for review, not for the first read-through. Good luck.</p>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<!-- ===================== POMODORO WIDGET ===================== -->
+<div class="pomo" id="pomo">
+  <div class="pomo-panel" id="pomoPanel">
+    <div class="pomo-time" id="pomoTime">25:00</div>
+    <div class="pomo-mode" id="pomoMode">Focus</div>
+    <div class="pomo-btns">
+      <button id="pomoStart" class="primary">Start</button>
+      <button id="pomoReset">Reset</button>
+    </div>
+    <div class="pomo-switch">
+      <button data-mode="focus" class="is-active">25 focus</button>
+      <button data-mode="short">5 break</button>
+      <button data-mode="long">15 break</button>
+    </div>
+  </div>
+  <button class="pomo-fab" id="pomoFab" aria-label="Open study timer" title="Study timer">⏱</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- THEME TOGGLE ---------------- */
+  var root = document.documentElement;
+  var themeToggle = document.getElementById('themeToggle');
+  var savedTheme = null;
+  try { savedTheme = window.__atlasTheme || null; } catch(e){}
+  function applyTheme(t){
+    root.setAttribute('data-theme', t);
+    themeToggle.classList.toggle('is-on', t === 'dark');
+    window.__atlasTheme = t;
+  }
+  applyTheme(savedTheme || 'light');
+  themeToggle.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+  });
+
+  /* ---------------- PRINT ---------------- */
+  document.getElementById('printBtn').addEventListener('click', function(){
+    window.print();
+  });
+
+  /* ---------------- RAIL ACTIVE STATE on scroll ---------------- */
+  var chapters = Array.prototype.slice.call(document.querySelectorAll('.chapter'));
+  var railNodes = Array.prototype.slice.call(document.querySelectorAll('.rail-node[data-ch], .rail-mobile .rail-node'));
+  function setActive(id){
+    document.querySelectorAll('.rail-node').forEach(function(n){
+      var href = n.getAttribute('href');
+      n.classList.toggle('is-active', href === ('#' + id));
+    });
+  }
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    chapters.forEach(function(ch){ io.observe(ch); });
+  }
+
+  /* ---------------- PROGRESS / DASHBOARD ---------------- */
+  var progressState = { chapters:{}, quizCorrect:0, quizTotal:0, termsKnown:{} };
+
+  function countTotalTerms(){
+    return document.querySelectorAll('.term-card').length;
+  }
+  var totalTerms = countTotalTerms();
+
+  function updateDashboard(){
+    var doneCh = Object.keys(progressState.chapters).filter(function(k){return progressState.chapters[k];}).length;
+    document.getElementById('dashChapters').innerHTML = doneCh + '<span style="font-size:1.1rem;color:var(--ink-faint)">/9</span>';
+    document.getElementById('dashChaptersBar').style.width = (doneCh/9*100) + '%';
+
+    var termsKnownCount = Object.keys(progressState.termsKnown).filter(function(k){return progressState.termsKnown[k];}).length;
+    document.getElementById('dashTerms').innerHTML = termsKnownCount + '<span style="font-size:1.1rem;color:var(--ink-faint)">/' + totalTerms + '</span>';
+    document.getElementById('dashTermsBar').style.width = (totalTerms ? (termsKnownCount/totalTerms*100) : 0) + '%';
+
+    var pct = progressState.quizTotal ? Math.round(progressState.quizCorrect/progressState.quizTotal*100) : 0;
+    document.getElementById('dashQuiz').textContent = pct + '%';
+    document.getElementById('dashQuizBar').style.width = pct + '%';
+
+    document.querySelectorAll('.rail-node[data-ch]').forEach(function(n){
+      var ch = n.getAttribute('data-ch');
+      if (progressState.chapters[ch]) n.classList.add('is-done');
+      else n.classList.remove('is-done');
+    });
+  }
+
+  document.querySelectorAll('[data-progress-ch]').forEach(function(cb){
+    cb.addEventListener('change', function(){
+      progressState.chapters[cb.getAttribute('data-progress-ch')] = cb.checked;
+      updateDashboard();
+    });
+  });
+
+  /* ---------------- QUIZ LOGIC ---------------- */
+  document.querySelectorAll('.quiz-block').forEach(function(block){
+    var chNum = block.getAttribute('data-chapter');
+    var scoreEl = block.querySelector('[data-score-for="' + chNum + '"]');
+    var correctCount = 0;
+    var answeredCount = 0;
+    var totalQ = block.querySelectorAll('.quiz-q').length;
+
+    block.querySelectorAll('.quiz-q').forEach(function(q){
+      var answer = q.getAttribute('data-answer');
+      var explain = q.querySelector('.q-explain');
+      q.querySelectorAll('.q-opts button').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          if (btn.disabled) return;
+          var opts = q.querySelectorAll('.q-opts button');
+          var chosen = btn.getAttribute('data-opt');
+          opts.forEach(function(b){ b.disabled = true; });
+          if (chosen === answer){
+            btn.classList.add('correct');
+            correctCount++;
+            progressState.quizCorrect++;
+          } else {
+            btn.classList.add('incorrect');
+            q.querySelectorAll('.q-opts button[data-opt="' + answer + '"]').forEach(function(b){ b.classList.add('correct'); });
+          }
+          progressState.quizTotal++;
+          answeredCount++;
+          if (explain) explain.classList.add('is-shown');
+          scoreEl.textContent = correctCount + '/' + totalQ;
+          updateDashboard();
+        });
+      });
+    });
+  });
+
+  /* ---------------- TERM CARDS: click to mark "known" ---------------- */
+  var termIndex = 0;
+  document.querySelectorAll('.term-card').forEach(function(card){
+    var id = 'term-' + (termIndex++);
+    card.setAttribute('data-term-id', id);
+    card.style.cursor = 'pointer';
+    card.title = 'Click to mark as mastered';
+    card.addEventListener('click', function(){
+      var known = !progressState.termsKnown[id];
+      progressState.termsKnown[id] = known;
+      card.style.opacity = known ? '0.55' : '1';
+      card.style.borderColor = known ? 'var(--good)' : 'var(--line)';
+      updateDashboard();
+    });
+  });
+
+  /* ---------------- SEARCH ---------------- */
+  var searchInput = document.getElementById('searchInput');
+  var searchResults = document.getElementById('searchResults');
+  var searchIndex = [];
+  document.querySelectorAll('.term-card').forEach(function(card){
+    var chapter = card.closest('.chapter');
+    var chNum = chapter ? chapter.id.replace('ch','') : '';
+    searchIndex.push({
+      term: card.querySelector('strong').textContent,
+      def: card.querySelector('span').textContent,
+      chapter: chNum,
+      el: card
+    });
+  });
+
+  function runSearch(q){
+    q = q.trim().toLowerCase();
+    if (!q){ searchResults.classList.remove('is-open'); searchResults.innerHTML=''; return; }
+    var matches = searchIndex.filter(function(item){
+      return item.term.toLowerCase().indexOf(q) !== -1 || item.def.toLowerCase().indexOf(q) !== -1;
+    }).slice(0, 12);
+    if (!matches.length){
+      searchResults.innerHTML = '<div class="search-empty">No terms found for “' + q.replace(/</g,'') + '”.</div>';
+    } else {
+      searchResults.innerHTML = matches.map(function(m, i){
+        return '<div class="search-result" data-idx="' + i + '">' +
+          '<span class="srm" style="background:hsl(' + (40 + m.chapter*22) + ' 55% 50%)"></span>' +
+          '<div><strong>' + m.term + '</strong><span>Ch ' + m.chapter + ' — ' + m.def + '</span></div>' +
+        '</div>';
+      }).join('');
+      searchResults.querySelectorAll('.search-result').forEach(function(row, i){
+        row.addEventListener('click', function(){
+          var item = matches[i];
+          item.el.closest('details.acc') && (item.el.closest('details.acc').open = true);
+          item.el.scrollIntoView({ behavior:'smooth', block:'center' });
+          item.el.style.boxShadow = '0 0 0 3px hsl(' + (40+item.chapter*22) + ' 55% 55%)';
+          setTimeout(function(){ item.el.style.boxShadow=''; }, 1400);
+          searchResults.classList.remove('is-open');
+          searchInput.value = '';
+        });
+      });
+    }
+    searchResults.classList.add('is-open');
+  }
+  searchInput.addEventListener('input', function(){ runSearch(searchInput.value); });
+  document.addEventListener('click', function(e){
+    if (!e.target.closest('.search-wrap')) searchResults.classList.remove('is-open');
+  });
+
+  /* ---------------- FLASHCARDS ---------------- */
+  var deckSource = searchIndex.map(function(item){
+    return { term: item.term, def: item.def, chapter: item.chapter || '1' };
+  });
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i+1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  var deck = shuffle(deckSource);
+  var reviewQueue = [];
+  var cursor = 0;
+  var card = document.getElementById('flashCard');
+  var fcTermEl = document.getElementById('fcTerm');
+  var fcDefEl = document.getElementById('fcDef');
+  var fcTagFront = document.getElementById('fcTagFront');
+  var fcTagBack = document.getElementById('fcTagBack');
+  var progressEl = document.getElementById('flashProgress');
+
+  function renderCard(){
+    if (!deck.length){
+      fcTermEl.textContent = 'All done!';
+      fcDefEl.textContent = "You've been through every card in this filter. Switch chapters above or refresh to reshuffle.";
+      fcTagFront.textContent = fcTagBack.textContent = '🎉';
+      progressEl.textContent = 'Deck complete';
+      return;
+    }
+    if (cursor >= deck.length) cursor = 0;
+    var c = deck[cursor];
+    fcTermEl.textContent = c.term;
+    fcDefEl.textContent = c.def;
+    fcTagFront.textContent = fcTagBack.textContent = 'Chapter ' + c.chapter;
+    progressEl.textContent = 'Card ' + (cursor+1) + ' of ' + deck.length + (reviewQueue.length ? ' · ' + reviewQueue.length + ' queued for review' : '');
+    card.classList.remove('is-flipped');
+  }
+  renderCard();
+
+  card.addEventListener('click', function(){ card.classList.toggle('is-flipped'); });
+
+  function advance(){
+    if (!deck.length) return;
+    cursor++;
+    if (cursor >= deck.length){
+      if (reviewQueue.length){
+        deck = shuffle(reviewQueue);
+        reviewQueue = [];
+        cursor = 0;
+      } else {
+        cursor = 0;
+      }
+    }
+    renderCard();
+  }
+
+  document.getElementById('flashKnow').addEventListener('click', function(){ advance(); });
+  document.getElementById('flashReview').addEventListener('click', function(){
+    if (deck.length) reviewQueue.push(deck[cursor]);
+    advance();
+  });
+  document.getElementById('flashPrev').addEventListener('click', function(){
+    if (!deck.length) return;
+    cursor = (cursor - 1 + deck.length) % deck.length;
+    renderCard();
+  });
+
+  document.querySelectorAll('#flashFilters .chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      document.querySelectorAll('#flashFilters .chip').forEach(function(c){ c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      var f = chip.getAttribute('data-filter');
+      var source = f === 'all' ? deckSource : deckSource.filter(function(d){ return d.chapter === f; });
+      deck = shuffle(source);
+      reviewQueue = [];
+      cursor = 0;
+      renderCard();
+    });
+  });
+
+  /* ---------------- POMODORO ---------------- */
+  var pomoFab = document.getElementById('pomoFab');
+  var pomoPanel = document.getElementById('pomoPanel');
+  var pomoTime = document.getElementById('pomoTime');
+  var pomoModeLbl = document.getElementById('pomoMode');
+  var pomoStart = document.getElementById('pomoStart');
+  var pomoReset = document.getElementById('pomoReset');
+  var durations = { focus: 25*60, short: 5*60, long: 15*60 };
+  var labels = { focus: 'Focus', short: 'Short break', long: 'Long break' };
+  var mode = 'focus';
+  var remaining = durations[mode];
+  var timerId = null;
+  var running = false;
+
+  pomoFab.addEventListener('click', function(){ pomoPanel.classList.toggle('is-open'); });
+
+  function renderTime(){
+    var m = Math.floor(remaining/60);
+    var s = remaining%60;
+    pomoTime.textContent = (m<10?'0':'')+m + ':' + (s<10?'0':'')+s;
+    pomoModeLbl.textContent = labels[mode];
+  }
+  renderTime();
+
+  function tick(){
+    remaining--;
+    if (remaining <= 0){
+      clearInterval(timerId);
+      running = false;
+      pomoStart.textContent = 'Start';
+      remaining = 0;
+      renderTime();
+      try {
+        if (typeof Audio !== 'undefined'){
+          /* no-op: avoid external audio assets, just flash the fab */
+        }
+      } catch(e){}
+      pomoFab.style.boxShadow = '0 0 0 6px hsl(30 70% 55% / 0.4)';
+      setTimeout(function(){ pomoFab.style.boxShadow=''; }, 1500);
+      return;
+    }
+    renderTime();
+  }
+
+  pomoStart.addEventListener('click', function(){
+    if (running){
+      clearInterval(timerId);
+      running = false;
+      pomoStart.textContent = 'Start';
+    } else {
+      running = true;
+      pomoStart.textContent = 'Pause';
+      timerId = setInterval(tick, 1000);
+    }
+  });
+  pomoReset.addEventListener('click', function(){
+    clearInterval(timerId);
+    running = false;
+    pomoStart.textContent = 'Start';
+    remaining = durations[mode];
+    renderTime();
+  });
+  document.querySelectorAll('.pomo-switch button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.pomo-switch button').forEach(function(b){ b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      mode = btn.getAttribute('data-mode');
+      clearInterval(timerId);
+      running = false;
+      pomoStart.textContent = 'Start';
+      remaining = durations[mode];
+      renderTime();
+    });
+  });
+
+  updateDashboard();
+})();
+</script>
+</body>
+</html>
