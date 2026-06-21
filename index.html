@@ -439,6 +439,37 @@ html[data-theme="dark"] .pomo-fab{ background: var(--accent); color: var(--accen
   body{ font-size:15px; }
 }
 
+/* safety rules to avoid horizontal overflow and oversized assets on small devices */
+@media (max-width: 760px){
+  img, svg{ max-width:100%; height:auto; display:block; }
+  html, body{ -webkit-text-size-adjust:100%; }
+  body{ overflow-x:hidden; }
+}
+
+@media (max-width: 420px){
+  /* more aggressive changes for very small phones */
+  .wrap{ max-width: none; width:100%; padding-left:12px; padding-right:12px; }
+  main{ padding:0; }
+  .hero h1{ font-size: 1.6rem; line-height:1.06; }
+  .hero-sub{ font-size:0.95rem; }
+  .toolbar{ padding:8px 0; }
+  .search-wrap{ flex:1 1 auto; }
+  .search-input{ padding-left:34px; }
+  .icon-btn{ display:inline-flex; }
+  .dash-num{ font-size:1.4rem; }
+  .chapter-head{ flex-direction:row; align-items:flex-start; }
+  .chapter-num{ width:42px; height:42px; font-size:12px; }
+  .pomo{ display:none; }
+  .diagram-block{ padding:14px; }
+  .diagram-block svg{ width:100%; height:auto; }
+  .rail-mobile{ gap:6px; padding:6px 8px; }
+  .rail-node{ width:30px; height:30px; font-size:12px; }
+  .q-opts{ grid-template-columns: 1fr; }
+  .q-opts button{ width:100%; box-sizing:border-box; }
+  .term-card{ padding:10px; }
+  footer .wrap{ padding:0 12px; }
+}
+
 /* print */
 @media print{
   .rail, .rail-mobile, .toolbar, .pomo, .flash-section, .reviewed-toggle, .search-results{ display:none !important; }
